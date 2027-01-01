@@ -29,14 +29,14 @@ export default async function DokumenPage() {
       <section className="bg-paper py-14 sm:py-20">
         <div className="container-editorial">
           {documents.length > 0 ? (
-            <ul className="divide-y divide-ink/10 border-y border-ink/10">
+            <ul className="divide-y divide-line border-y border-line">
               {documents.map((doc) => (
                 <li
                   key={doc.id}
                   className="grid gap-4 py-6 sm:grid-cols-[auto_1fr_auto] sm:items-center sm:gap-6"
                 >
                   <span
-                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-ink/10 bg-forest-soft text-forest"
+                    className="flex h-12 w-12 items-center justify-center rounded-xl border border-line bg-forest-soft text-forest"
                     aria-hidden="true"
                   >
                     <FileText className="h-5 w-5" />
@@ -44,7 +44,7 @@ export default async function DokumenPage() {
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       {doc.category ? (
-                        <span className="rounded-full border border-ink/10 bg-sun px-3 py-1 text-[11px] font-bold leading-none text-ink">
+                        <span className="rounded-full border border-line bg-sun px-3 py-1 text-[11px] font-bold leading-none text-ink">
                           {doc.category}
                         </span>
                       ) : null}
@@ -83,7 +83,7 @@ export default async function DokumenPage() {
             />
           )}
 
-          <p className="mt-10 max-w-3xl border-t border-ink/10 pt-6 text-sm leading-relaxed text-muted">
+          <p className="mt-10 max-w-3xl border-t border-line pt-6 text-sm leading-relaxed text-muted">
             Seluruh dokumen yang ditampilkan merupakan dokumen resmi HIMA ITB AAS Indonesia. Untuk
             memperoleh dokumen lain atau memverifikasi keasliannya, hubungi pengurus melalui{" "}
             <Link

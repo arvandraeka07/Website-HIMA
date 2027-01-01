@@ -16,18 +16,19 @@ function CoverFallback({ className }: { className?: string }) {
       className={cn("flex items-center justify-center bg-forest-soft", className)}
       aria-hidden="true"
     >
-      <span className="flex h-16 w-16 items-center justify-center rounded-xl border border-ink/10 bg-paper">
+      <span className="flex h-16 w-16 items-center justify-center rounded-xl border border-line bg-paper">
         <Image src="/images/logo-hima.png" alt="" width={120} height={120} className="h-11 w-11 object-contain" />
       </span>
     </div>
   );
 }
 
+/** Kliping berita: potongan kertas dengan selotip di atas. */
 export function NewsCard({ article }: { article: PublicNews }) {
   return (
-    <article className="card-pop group flex h-full flex-col overflow-hidden">
+    <article className="clipping group flex h-full flex-col">
       <Link href={`/berita/${article.slug}`} className="flex h-full flex-col focus-visible:outline-offset-4">
-        <div className="relative m-2 mb-0 aspect-[16/10] overflow-hidden rounded-[0.9rem] bg-forest-soft">
+        <div className="relative m-2.5 mb-0 aspect-[16/10] overflow-hidden rounded-[2px] bg-forest-soft">
           {article.cover_url ? (
             <Image
               src={article.cover_url}
@@ -40,7 +41,7 @@ export function NewsCard({ article }: { article: PublicNews }) {
             <CoverFallback className="h-full w-full" />
           )}
           {article.category ? (
-            <span className="absolute left-3 top-3 rounded-full border border-ink/10 bg-sun px-3 py-1 text-[11px] font-bold leading-none text-ink">
+            <span className="absolute left-3 top-3 rounded-full bg-sun px-3 py-1 text-[11px] font-bold leading-none text-ink">
               {article.category.name}
             </span>
           ) : null}
@@ -75,6 +76,7 @@ export function NewsCard({ article }: { article: PublicNews }) {
   );
 }
 
+/** Lembar kalender sobek: kepala kalender hijau dengan tanggal besar. */
 export function EventCard({ event }: { event: PublicEvent }) {
   const start = new Date(event.start_at);
   const day = new Intl.DateTimeFormat("id-ID", { day: "numeric", timeZone: "Asia/Jakarta" }).format(start);
@@ -84,18 +86,18 @@ export function EventCard({ event }: { event: PublicEvent }) {
   const year = new Intl.DateTimeFormat("id-ID", { year: "numeric", timeZone: "Asia/Jakarta" }).format(start);
 
   return (
-    <article className="card-pop group h-full p-4 sm:p-5">
+    <article className="calendar-sheet group h-full overflow-hidden">
       <Link
         href={`/kegiatan/${event.slug}`}
-        className="grid h-full gap-5 sm:grid-cols-[auto_1fr] focus-visible:outline-offset-4"
+        className="flex h-full flex-col focus-visible:outline-offset-4"
       >
-        <div className="flex h-24 w-24 shrink-0 -rotate-2 flex-col items-center justify-center rounded-2xl bg-forest text-cream transition-transform duration-300 group-hover:rotate-0">
-          <span className="font-display text-5xl leading-none">{day}</span>
-          <span className="mt-1 text-[10px] font-bold tracking-[0.08em] text-sun">
+        <div className="flex items-end justify-between gap-3 border-b border-dashed border-cream/30 bg-forest px-4 pb-3 pt-3 text-cream sm:px-5">
+          <span className="pb-1 text-xs font-bold uppercase tracking-[0.12em] text-cream/85">
             {month} {year}
           </span>
+          <span className="font-display text-[2.75rem] leading-[0.85] text-cream">{day}</span>
         </div>
-        <div className="min-w-0">
+        <div className="flex flex-1 flex-col p-4 sm:p-5">
           <ActivityStatusBadge status={event.event_status} />
           <h3 className="mt-2.5 font-display text-2xl leading-[1.15] text-ink transition-colors group-hover:text-forest">
             {event.title}
@@ -117,7 +119,7 @@ export function EventCard({ event }: { event: PublicEvent }) {
           {event.description ? (
             <p className="mt-2.5 line-clamp-2 text-sm leading-relaxed text-muted">{event.description}</p>
           ) : null}
-          <span className="mt-3.5 inline-flex items-center gap-1.5 text-sm font-bold text-forest">
+          <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-bold text-forest">
             Detail kegiatan
             <ArrowUpRight
               className="h-4 w-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
@@ -130,7 +132,7 @@ export function EventCard({ event }: { event: PublicEvent }) {
   );
 }
 
-/** Kartu album bergaya polaroid: miring halus, tegak saat disentuh/di-hover. */
+/** Album bergaya buku: punggung buku hijau di sisi kiri. */
 export function AlbumCard({
   album,
   tilt = "none",
@@ -138,11 +140,11 @@ export function AlbumCard({
   album: PublicAlbum;
   tilt?: "left" | "right" | "none";
 }) {
-  const tiltClass = tilt === "left" ? "-rotate-1" : tilt === "right" ? "rotate-1" : "";
+  const tiltClass = tilt === "left" ? "-rotate-[0.7deg]" : tilt === "right" ? "rotate-[0.7deg]" : "";
   return (
-    <article className={cn("card-pop group h-full p-2.5", tiltClass)}>
+    <article className={cn("album-book group h-full p-2.5 pl-5 sm:pl-6", tiltClass)}>
       <Link href={`/galeri/${album.slug}`} className="block focus-visible:outline-offset-4">
-        <div className="relative aspect-[4/3] overflow-hidden rounded-[0.85rem] bg-forest-soft">
+        <div className="relative aspect-[4/3] overflow-hidden rounded-r-[8px] bg-forest-soft">
           {album.preview_url ? (
             <Image
               src={album.preview_url}
@@ -155,7 +157,7 @@ export function AlbumCard({
             <CoverFallback className="h-full w-full" />
           )}
         </div>
-        <div className="flex items-center justify-between gap-3 px-2 pb-2 pt-3.5">
+        <div className="flex items-center justify-between gap-3 px-1 pb-2 pt-3.5 sm:px-2">
           <div className="min-w-0">
             <h3 className="font-display text-xl leading-[1.15] text-ink transition-colors group-hover:text-forest">
               {album.title}

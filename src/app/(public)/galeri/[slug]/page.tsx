@@ -37,14 +37,14 @@ export default async function AlbumDetailPage({ params }: AlbumPageProps) {
         title={album.title}
         description={album.description ?? undefined}
       >
-        <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-ink-soft/80">
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2">
+        <div className="flex flex-wrap items-center gap-2.5 text-sm font-semibold text-ink-soft">
+          <span className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-paper px-3.5 text-ink-soft">
             <Images className="h-4 w-4 text-forest" aria-hidden="true" />
             {album.items.length} media
           </span>
           <Link
             href="/galeri"
-            className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2 transition-colors hover:bg-sun"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-line bg-paper px-3.5 text-ink-soft transition-colors hover:border-forest/30 hover:bg-forest-soft"
           >
             <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             Semua album

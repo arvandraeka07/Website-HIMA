@@ -69,8 +69,8 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
         title={article.title}
         description={article.excerpt ?? undefined}
       >
-        <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-ink-soft/80">
-          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-2 py-1 pr-4">
+        <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-ink-soft">
+          <span className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-2 py-1 pr-4">
             <span className="flex h-7 w-7 items-center justify-center rounded-full bg-sun text-[11px] font-bold text-ink">
               {(article.author?.full_name ?? "HIMA")
                 .split(/\s+/)
@@ -83,11 +83,11 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
           </span>
           <time
             dateTime={article.published_at ?? article.created_at}
-            className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2"
+            className="inline-flex items-center gap-2 rounded-full border border-line bg-paper px-3.5 py-2"
           >
             {formatDate(article.published_at ?? article.created_at)}
           </time>
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-line bg-paper px-3.5 py-2">
             <Clock className="h-4 w-4 text-forest" aria-hidden="true" />
             {readingMinutes(article)} menit baca
           </span>
@@ -97,7 +97,7 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
       <section className="bg-paper py-12 sm:py-16">
         <div className="container-editorial">
           {article.cover_url ? (
-            <div className="relative mb-12 aspect-[16/9] max-h-[600px] w-full overflow-hidden rounded-[2rem] border-2 border-ink/10 bg-forest-soft shadow-[6px_8px_0_0_rgba(58,90,64,0.16)]">
+            <div className="relative mb-12 aspect-[16/9] max-h-[600px] w-full overflow-hidden rounded-2xl border border-line bg-forest-soft">
               <Image
                 src={article.cover_url}
                 alt={`Sampul berita: ${article.title}`}
@@ -121,18 +121,18 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
             </article>
 
             <aside className="lg:col-span-4">
-              <div className="space-y-5 rounded-[1.75rem] border-2 border-ink/10 bg-forest-soft/70 p-6 lg:sticky lg:top-28">
+              <div className="space-y-5 rounded-2xl border border-line bg-forest-soft/60 p-6 lg:sticky lg:top-28">
                 <div>
                   <p className="text-xs font-bold text-forest">Kategori</p>
                   {article.category ? (
                     <Link
                       href={`/berita?kategori=${article.category.slug}`}
-                      className="mt-1.5 inline-flex rounded-full border-2 border-ink/10 bg-paper px-3.5 py-1.5 font-display text-lg leading-none text-ink transition-colors hover:bg-sun"
+                      className="mt-1.5 inline-flex min-h-[44px] items-center rounded-full border border-line bg-paper px-3.5 font-display text-lg leading-none text-ink transition-colors hover:border-forest/30 hover:bg-forest-soft"
                     >
                       {article.category.name}
                     </Link>
                   ) : (
-                    <p className="mt-1.5 inline-flex rounded-full border-2 border-ink/10 bg-paper px-3.5 py-1.5 font-display text-lg leading-none text-ink">
+                    <p className="mt-1.5 inline-flex min-h-[44px] items-center rounded-full border border-line bg-paper px-3.5 font-display text-lg leading-none text-ink">
                       Umum
                     </p>
                   )}
@@ -156,7 +156,7 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
                       href={`https://wa.me/?text=${shareText}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full bg-forest px-4 py-2 text-xs font-bold text-cream transition-colors hover:bg-forest-deep"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-forest px-4 text-xs font-bold text-cream transition-colors hover:bg-forest-deep"
                     >
                       WhatsApp
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -165,7 +165,7 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
                       href={`https://twitter.com/intent/tweet?text=${encodeURIComponent(article.title)}&url=${encodeURIComponent(shareUrl)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink/15 bg-paper px-4 py-2 text-xs font-bold text-ink transition-colors hover:bg-sun"
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-paper px-4 text-xs font-bold text-ink transition-colors hover:border-forest/30 hover:bg-forest-soft"
                     >
                       X
                       <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -177,7 +177,7 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
           </div>
 
           {related.length > 0 ? (
-            <div className="mt-20 border-t border-ink/10 pt-10">
+            <div className="mt-20 border-t border-line pt-10">
               <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Baca selanjutnya
               </h2>

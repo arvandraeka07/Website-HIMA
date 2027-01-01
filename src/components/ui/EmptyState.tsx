@@ -16,7 +16,7 @@ export function EmptyState({ title, description, action, tone = "light", classNa
     <div
       className={cn(
         "flex flex-col items-start gap-5 rounded-2xl border border-dashed px-6 py-8 sm:flex-row sm:items-center sm:gap-7 sm:px-8 sm:py-9",
-        dark ? "border-cream/25 bg-white/[0.04]" : "border-forest/20 bg-forest-soft/40",
+        dark ? "border-cream/25 bg-white/[0.04]" : "border-line bg-mist",
         className,
       )}
     >

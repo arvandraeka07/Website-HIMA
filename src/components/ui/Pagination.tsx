@@ -25,17 +25,17 @@ export function Pagination({ page, totalPages, makeHref, className }: Pagination
   if (totalPages <= 1) return null;
 
   const itemClass =
-    "inline-flex h-10 min-w-10 items-center justify-center rounded-full border-2 px-4 text-sm font-bold transition-colors";
+    "inline-flex h-11 min-w-11 items-center justify-center rounded-full border px-4 text-sm font-bold transition-colors";
 
   return (
     <nav aria-label="Navigasi halaman" className={cn("flex flex-wrap items-center gap-2", className)}>
       {page > 1 ? (
-        <Link href={makeHref(page - 1)} className={cn(itemClass, "border-ink/10 bg-paper text-forest hover:bg-forest-soft")}>
+        <Link href={makeHref(page - 1)} className={cn(itemClass, "border-line bg-paper text-forest hover:bg-forest-soft")}>
           <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
           Sebelumnya
         </Link>
       ) : (
-        <span className={cn(itemClass, "cursor-not-allowed border-ink/5 text-muted/45")} aria-disabled="true">
+        <span className={cn(itemClass, "cursor-not-allowed border-line/70 text-muted/60")} aria-disabled="true">
           <ArrowLeft className="mr-2 h-4 w-4" aria-hidden="true" />
           Sebelumnya
         </span>
@@ -51,7 +51,7 @@ export function Pagination({ page, totalPages, makeHref, className }: Pagination
             <span
               key={item}
               aria-current="page"
-              className={cn(itemClass, "border-ink bg-forest text-cream")}
+              className={cn(itemClass, "border-line bg-forest text-cream")}
             >
               {item}
             </span>
@@ -60,7 +60,7 @@ export function Pagination({ page, totalPages, makeHref, className }: Pagination
               key={item}
               href={makeHref(item)}
               aria-label={`Halaman ${item}`}
-              className={cn(itemClass, "border-ink/10 bg-paper text-forest hover:bg-forest-soft")}
+              className={cn(itemClass, "border-line bg-paper text-forest hover:bg-forest-soft")}
             >
               {item}
             </Link>
@@ -69,12 +69,12 @@ export function Pagination({ page, totalPages, makeHref, className }: Pagination
       </div>
 
       {page < totalPages ? (
-        <Link href={makeHref(page + 1)} className={cn(itemClass, "border-ink/10 bg-paper text-forest hover:bg-forest-soft")}>
+        <Link href={makeHref(page + 1)} className={cn(itemClass, "border-line bg-paper text-forest hover:bg-forest-soft")}>
           Berikutnya
           <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
         </Link>
       ) : (
-        <span className={cn(itemClass, "cursor-not-allowed border-ink/5 text-muted/45")} aria-disabled="true">
+        <span className={cn(itemClass, "cursor-not-allowed border-line/70 text-muted/60")} aria-disabled="true">
           Berikutnya
           <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
         </span>

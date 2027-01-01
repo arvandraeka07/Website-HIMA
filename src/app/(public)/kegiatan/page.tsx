@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { CalendarDays } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Pagination } from "@/components/ui/Pagination";
 import { EventCard } from "@/components/public/cards";
+import { SITE } from "@/lib/constants";
 import { getPublishedEvents } from "@/lib/queries/public";
 import { cn } from "@/lib/utils";
 
@@ -75,10 +76,10 @@ export default async function KegiatanPage({
                     href={buildHref(tab.key)}
                     aria-current={filter === tab.key ? "page" : undefined}
                     className={cn(
-                      "rounded-full border px-4 py-2 text-xs font-bold leading-none transition-colors",
+                      "inline-flex min-h-[44px] items-center rounded-full border px-4 text-xs font-bold leading-none transition-colors",
                       filter === tab.key
                         ? "border-forest bg-forest text-cream"
-                        : "border-ink/15 bg-paper text-forest hover:border-forest/40 hover:bg-forest-soft",
+                        : "border-line bg-paper text-forest hover:border-forest/40 hover:bg-forest-soft",
                     )}
                   >
                     {tab.label}
@@ -93,7 +94,7 @@ export default async function KegiatanPage({
 
           {result.items.length > 0 ? (
             <>
-              <div className="mt-8 grid gap-5 lg:grid-cols-2">
+              <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 {result.items.map((event) => (
                   <EventCard key={event.id} event={event} />
                 ))}
@@ -115,12 +116,23 @@ export default async function KegiatanPage({
                       ? "Belum ada kegiatan yang telah lewat."
                       : "Belum ada kegiatan yang dipublikasikan."
                 }
-                description="Kegiatan HIMA yang telah dipublikasikan oleh pengurus akan tampil di halaman ini."
+                description="Kegiatan HIMA yang telah dipublikasikan oleh pengurus akan tampil di halaman ini. Sementara itu, agenda 2027 sudah bisa dilihat."
                 action={
-                  <Link href="/program-kerja" className="btn-pop">
-                    <CalendarDays className="h-4 w-4" aria-hidden="true" />
-                    Lihat program kerja 2027
-                  </Link>
+                  <div className="flex flex-wrap gap-2.5">
+                    <Link href="/program-kerja" className="btn-pop">
+                      <CalendarDays className="h-4 w-4" aria-hidden="true" />
+                      Lihat agenda 2027
+                    </Link>
+                    <a
+                      href={SITE.instagram}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="btn-soft"
+                    >
+                      {SITE.instagramHandle}
+                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                    </a>
+                  </div>
                 }
               />
             </div>

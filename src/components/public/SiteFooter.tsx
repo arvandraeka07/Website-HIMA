@@ -11,7 +11,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
   const address = settings.address || SITE.address;
 
   return (
-    <footer className="on-dark mt-6 bg-forest text-cream">
+    <footer className="on-dark bg-forest text-cream">
       <div className="container-editorial grid gap-10 py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
         <div className="lg:col-span-5">
           <Link href="/" className="inline-flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>
@@ -31,7 +31,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               href={instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-xs font-semibold transition-colors hover:border-sun hover:bg-sun hover:text-ink"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-cream/30 px-4 text-xs font-semibold transition-colors hover:border-sun hover:bg-sun hover:text-ink"
             >
               {SITE.instagramHandle}
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -40,7 +40,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               href={campusUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-cream/30 px-4 py-2 text-xs font-semibold transition-colors hover:border-sun hover:bg-sun hover:text-ink"
+              className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-cream/30 px-4 text-xs font-semibold transition-colors hover:border-sun hover:bg-sun hover:text-ink"
             >
               itbaas.ac.id
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -49,11 +49,14 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div className="lg:col-span-3">
-          <h2 className="text-sm font-bold text-sun">Jelajahi</h2>
-          <ul className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm">
+          <h2 className="text-sm font-bold text-sun-light">Jelajahi</h2>
+          <ul className="mt-2 grid grid-cols-2 gap-x-6 text-sm">
             {NAV_LINKS.map((link) => (
               <li key={link.href}>
-                <Link href={link.href} className="link-line text-cream/85 transition-colors hover:text-cream">
+                <Link
+                  href={link.href}
+                  className="link-line inline-flex min-h-[44px] min-w-[44px] items-center text-cream/85 transition-colors hover:text-cream"
+                >
                   {link.label}
                 </Link>
               </li>
@@ -62,7 +65,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
         </div>
 
         <div className="lg:col-span-4">
-          <h2 className="text-sm font-bold text-sun">Kontak</h2>
+          <h2 className="text-sm font-bold text-sun-light">Kontak</h2>
           <address className="mt-4 space-y-3 text-sm not-italic text-cream/85">
             <p className="flex gap-3">
               <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sun" aria-hidden="true" />
@@ -70,7 +73,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
             </p>
             {settings.contact_email ? (
               <p>
-                <a href={`mailto:${settings.contact_email}`} className="link-line text-cream hover:text-sun">
+                <a href={`mailto:${settings.contact_email}`} className="link-line inline-flex min-h-[44px] items-center text-cream hover:text-sun-light">
                   {settings.contact_email}
                 </a>
               </p>
@@ -79,7 +82,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <p>
                 <a
                   href={`tel:${settings.contact_phone.replace(/\s+/g, "")}`}
-                  className="link-line text-cream hover:text-sun"
+                  className="link-line inline-flex min-h-[44px] items-center text-cream hover:text-sun-light"
                 >
                   {settings.contact_phone}
                 </a>

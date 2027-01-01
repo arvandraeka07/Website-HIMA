@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type TouchEvent } from "react";
 import Image from "next/image";
 import { ChevronLeft, ChevronRight, Play, X } from "lucide-react";
 import type { PublicGalleryItem } from "@/lib/queries/public";
@@ -14,6 +14,7 @@ interface GalleryGridProps {
 export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const active = activeIndex === null ? null : items[activeIndex];
+  const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const close = useCallback(() => setActiveIndex(null), []);
   const next = useCallback(
@@ -42,9 +43,28 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
     };
   }, [activeIndex, close, next, previous]);
 
+  const onTouchStart = (event: TouchEvent<HTMLDivElement>) => {
+    const touch = event.touches[0];
+    touchStart.current = touch ? { x: touch.clientX, y: touch.clientY } : null;
+  };
+
+  // Geser horizontal untuk pindah media; geser vertikal diabaikan agar scroll tetap wajar.
+  const onTouchEnd = (event: TouchEvent<HTMLDivElement>) => {
+    const start = touchStart.current;
+    touchStart.current = null;
+    if (!start || items.length < 2) return;
+    const touch = event.changedTouches[0];
+    if (!touch) return;
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 45 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (dx < 0) next();
+    else previous();
+  };
+
   return (
     <>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {items.map((item, index) => {
           const videoId = item.media_type === "youtube" ? youtubeId(item.youtube_url) : null;
           const label = item.caption ?? item.alt_text ?? `${albumTitle} — media ${index + 1}`;
@@ -53,10 +73,10 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
               <button
                 type="button"
                 onClick={() => setActiveIndex(index)}
-                className="card-pop group block w-full overflow-hidden text-left focus-visible:outline-offset-4"
+                className="group block w-full rounded-[4px] border border-line bg-paper p-2.5 pb-3 text-left shadow-[0_12px_24px_-20px_rgba(31,42,34,0.5)] transition-all duration-200 hover:-translate-y-1 hover:border-forest/30 hover:shadow-[0_18px_28px_-20px_rgba(31,42,34,0.55)] focus-visible:outline-offset-4"
                 aria-label={`Buka media: ${label}`}
               >
-                <div className="relative m-2.5 mb-0 aspect-[4/3] overflow-hidden rounded-[1.15rem] bg-forest-soft">
+                <div className="relative aspect-[4/3] overflow-hidden rounded-[2px] bg-forest-soft">
                   {item.media_type === "image" && item.media_url ? (
                     <Image
                       src={item.media_url}
@@ -87,9 +107,9 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
                   )}
                 </div>
                 {item.caption ? (
-                  <p className="px-4 py-3 text-sm leading-relaxed text-ink-soft">{item.caption}</p>
+                  <p className="px-1 pt-3 text-sm leading-relaxed text-ink-soft">{item.caption}</p>
                 ) : (
-                  <div className="p-2" aria-hidden="true" />
+                  <div className="p-1" aria-hidden="true" />
                 )}
               </button>
             </li>
@@ -107,6 +127,11 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
           <div className="flex items-center justify-between gap-4 border-b-2 border-cream/15 px-4 py-3 sm:px-6">
             <p className="text-sm font-semibold text-cream/80">
               {albumTitle} — {(activeIndex ?? 0) + 1} / {items.length}
+              {items.length > 1 ? (
+                <span className="ml-2 hidden text-xs font-medium text-cream/65 sm:inline">
+                  Geser atau pakai tombol panah
+                </span>
+              ) : null}
             </p>
             <button
               type="button"
@@ -119,7 +144,11 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
             </button>
           </div>
 
-          <div className="relative flex flex-1 items-center justify-center overflow-hidden p-4 sm:p-8">
+          <div
+            className="relative flex flex-1 touch-pan-y items-center justify-center overflow-hidden p-4 sm:p-8"
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+          >
             {items.length > 1 ? (
               <button
                 type="button"

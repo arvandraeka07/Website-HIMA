@@ -28,7 +28,7 @@ export default async function GaleriPage() {
         <div className="container-editorial">
           {albums.length > 0 ? (
             <>
-              <p className="inline-flex items-center gap-2 rounded-full border border-ink/10 bg-forest-soft px-4 py-2 text-sm font-semibold text-forest">
+              <p className="inline-flex items-center gap-2 rounded-full border border-line bg-forest-soft px-4 py-2 text-sm font-semibold text-forest">
                 <Images className="h-4 w-4" aria-hidden="true" />
                 {albums.length} album terdokumentasi
               </p>
@@ -40,8 +40,8 @@ export default async function GaleriPage() {
             </>
           ) : (
             <EmptyState
-              title="Belum ada album galeri."
-              description="Dokumentasi kegiatan HIMA akan segera ditampilkan di halaman ini. Sementara itu, mampir ke Instagram resmi untuk melihat keseruannya."
+              title="Fotonya lagi dikumpulin. Intip Instagram dulu, yuk."
+              description="Dokumentasi kegiatan HIMA akan segera ditempel di halaman ini."
               action={
                 <a
                   href={SITE.instagram}

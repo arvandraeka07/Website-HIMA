@@ -35,6 +35,36 @@ export const NAV_LINKS = [
   { href: "/kontak", label: "Kontak" },
 ] as const;
 
+/** Navigasi header: 4 item + tombol Kontak, dengan dua grup dropdown. */
+export type HeaderNavItem =
+  | { label: string; href: string; children?: undefined }
+  | {
+      label: string;
+      href?: undefined;
+      children: ReadonlyArray<{ href: string; label: string }>;
+    };
+
+export const HEADER_NAV: ReadonlyArray<HeaderNavItem> = [
+  { label: "Beranda", href: "/" },
+  {
+    label: "Tentang",
+    children: [
+      { href: "/tentang", label: "Tentang HIMA" },
+      { href: "/struktur", label: "Struktur" },
+      { href: "/dokumen", label: "Dokumen" },
+    ],
+  },
+  { label: "Program Kerja", href: "/program-kerja" },
+  {
+    label: "Kabar",
+    children: [
+      { href: "/berita", label: "Berita" },
+      { href: "/kegiatan", label: "Kegiatan" },
+      { href: "/galeri", label: "Galeri" },
+    ],
+  },
+];
+
 export const DEFAULT_SETTINGS: SiteSettings = {
   site_description: SITE.description,
   instagram_url: SITE.instagram,

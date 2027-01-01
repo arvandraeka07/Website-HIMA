@@ -66,10 +66,10 @@ export default async function BeritaPage({
 
   const chipClass = (active: boolean) =>
     cn(
-      "rounded-full border px-4 py-2 text-xs font-bold leading-none transition-colors",
+      "inline-flex min-h-[44px] items-center rounded-full border px-4 text-xs font-bold leading-none transition-colors",
       active
         ? "border-forest bg-forest text-cream"
-        : "border-ink/15 bg-paper text-forest hover:border-forest/40 hover:bg-forest-soft",
+        : "border-line bg-paper text-forest hover:border-forest/40 hover:bg-forest-soft",
     );
 
   return (
@@ -89,7 +89,7 @@ export default async function BeritaPage({
                   action="/berita"
                   method="get"
                   role="search"
-                  className="flex w-full max-w-md gap-2 rounded-full border border-ink/15 bg-white/70 p-1.5"
+                  className="flex w-full max-w-md gap-2 rounded-full border border-line bg-mist p-1.5"
                 >
                   <label htmlFor="berita-search" className="sr-only">
                     Cari berita
@@ -100,12 +100,12 @@ export default async function BeritaPage({
                     name="q"
                     defaultValue={query}
                     placeholder="Cari judul atau ringkasan berita…"
-                    className="min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-ink placeholder:text-muted focus:outline-none"
+                    className="min-h-[44px] min-w-0 flex-1 bg-transparent px-4 py-2 text-sm text-ink placeholder:text-muted focus:outline-none"
                   />
                   {activeCategory ? <input type="hidden" name="kategori" value={activeCategory} /> : null}
                   <button
                     type="submit"
-                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 py-2.5 text-sm font-bold text-cream transition-colors hover:bg-forest-deep"
+                    className="inline-flex min-h-[44px] shrink-0 items-center gap-1.5 rounded-full bg-forest px-4 py-2.5 text-sm font-bold text-cream transition-colors hover:bg-forest-deep"
                   >
                     <Search className="h-4 w-4" aria-hidden="true" />
                     Cari
@@ -145,7 +145,7 @@ export default async function BeritaPage({
                 {hasFilter ? (
                   <Link
                     href="/berita"
-                    className="text-sm font-bold text-forest underline decoration-sun decoration-2 underline-offset-4 hover:text-forest-deep"
+                    className="inline-flex min-h-[44px] items-center text-sm font-bold text-forest underline decoration-sun decoration-2 underline-offset-4 hover:text-forest-deep"
                   >
                     Hapus filter
                   </Link>
@@ -188,8 +188,8 @@ export default async function BeritaPage({
                 />
               ) : (
                 <EmptyState
-                  title="Belum ada berita yang dipublikasikan."
-                  description="Kabar terbaru HIMA akan segera hadir di halaman ini. Sementara itu, ikuti kegiatan kami melalui Instagram resmi."
+                  title="Mading masih kosong. Kabar pertama segera ditempel."
+                  description="Sementara itu, intip keseruan HIMA lewat Instagram resmi kami."
                   action={
                     <a
                       href={SITE.instagram}
@@ -197,7 +197,7 @@ export default async function BeritaPage({
                       rel="noopener noreferrer"
                       className="btn-pop"
                     >
-                      {SITE.instagramHandle}
+                      Kunjungi Instagram HIMA
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
                   }

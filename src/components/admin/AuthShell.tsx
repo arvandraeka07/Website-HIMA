@@ -57,7 +57,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
       <footer className="relative z-10 border-t-2 border-cream/15">
         <div className="container-editorial flex h-14 items-center justify-between text-xs text-cream/80">
           <span>© 2027 {SITE.name}</span>
-          <span className="font-bold text-sun">Akses Terbatas</span>
+          <span className="font-bold text-sun-light">Akses Terbatas</span>
         </div>
       </footer>
     </div>

@@ -89,7 +89,7 @@ export default function TentangPage() {
       </section>
 
       {/* Fungsi & Tujuan */}
-      <section className="border-y border-ink/10 bg-forest-soft/50 py-14 sm:py-18">
+      <section className="border-y border-line bg-forest-soft/50 py-14 sm:py-18">
         <div className="container-editorial grid gap-10 lg:grid-cols-2 lg:gap-12">
           <div className="card-flat p-6 sm:p-8">
             <SectionHeading
@@ -134,9 +134,9 @@ export default function TentangPage() {
           <div className="mt-9 grid gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-4">
               <div className="mx-auto max-w-sm lg:sticky lg:top-28">
-                <div className="on-dark -rotate-1 rounded-[2rem] border border-ink/15 bg-forest p-8 text-cream sm:p-10">
+                <div className="on-dark rounded-2xl border border-ink/15 bg-forest p-8 text-cream sm:p-10">
                   <div className="flex flex-col items-center">
-                    <div className="flex h-56 w-56 items-center justify-center rounded-[1.75rem] bg-paper sm:h-60 sm:w-60">
+                    <div className="flex h-56 w-56 items-center justify-center rounded-2xl bg-paper sm:h-60 sm:w-60">
                       <Image
                         src="/images/logo-hima.png"
                         alt={`Lambang resmi ${SITE.name}`}
@@ -154,7 +154,7 @@ export default function TentangPage() {
             </div>
 
             <div className="lg:col-span-8">
-              <ul className="divide-y divide-ink/10 border-y border-ink/10">
+              <ul className="divide-y divide-line border-y border-line">
                 {LOGO_MEANING.map((item) => (
                   <li
                     key={item.element}
@@ -173,7 +173,7 @@ export default function TentangPage() {
       {/* Ekosistem HMP */}
       <section className="bg-paper pb-16 sm:pb-20">
         <div className="container-editorial">
-          <div className="on-dark rounded-[2rem] bg-forest-deep px-6 py-11 text-cream sm:px-10 sm:py-12">
+          <div className="on-dark rounded-2xl bg-forest-deep px-6 py-11 text-cream sm:px-10 sm:py-12">
             <SectionHeading
               tone="dark"
               title="Himpunan Mahasiswa Program Studi."
@@ -196,7 +196,7 @@ export default function TentangPage() {
                 </p>
                 <Link
                   href="/program-kerja"
-                  className="group mt-8 inline-flex items-center gap-2 text-sm font-bold text-forest"
+                  className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-forest-deep"
                 >
                   Lihat program kerja 2027
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-200 group-hover:translate-x-1">

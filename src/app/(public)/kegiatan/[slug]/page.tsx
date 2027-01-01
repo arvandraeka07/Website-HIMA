@@ -50,14 +50,14 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
   return (
     <>
       <PageHeader eyebrow="Kegiatan" title={event.title}>
-        <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-ink-soft/80">
+        <div className="flex flex-wrap items-center gap-2.5 text-sm font-medium text-ink-soft">
           <ActivityStatusBadge status={event.event_status} />
-          <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2">
+          <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-paper px-3.5">
             <CalendarDays className="h-4 w-4 text-forest" aria-hidden="true" />
             {formatDateRange(event.start_at, event.end_at)}
           </span>
           {event.location ? (
-            <span className="inline-flex items-center gap-1.5 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-2">
+            <span className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line bg-paper px-3.5">
               <MapPin className="h-4 w-4 text-forest" aria-hidden="true" />
               {event.location}
             </span>
@@ -68,7 +68,7 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
       <section className="bg-paper py-12 sm:py-16">
         <div className="container-editorial">
           {event.cover_url ? (
-            <div className="relative mb-12 aspect-[16/9] max-h-[560px] w-full overflow-hidden rounded-[2rem] border-2 border-ink/10 bg-forest-soft shadow-[6px_8px_0_0_rgba(58,90,64,0.16)]">
+            <div className="relative mb-12 aspect-[16/9] max-h-[560px] w-full overflow-hidden rounded-2xl border border-line bg-forest-soft">
               <Image
                 src={event.cover_url}
                 alt={`Sampul kegiatan: ${event.title}`}
@@ -100,8 +100,8 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
             </div>
 
             <aside className="lg:col-span-4">
-              <div className="rounded-[1.75rem] border-2 border-ink/10 bg-forest-soft/70 p-6 lg:sticky lg:top-28">
-                <h2 className="inline-flex rounded-full border-2 border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-bold text-forest">
+              <div className="rounded-2xl border border-line bg-forest-soft/60 p-6 lg:sticky lg:top-28">
+                <h2 className="inline-flex min-h-[36px] items-center rounded-full border border-line bg-paper px-3.5 text-xs font-bold text-forest">
                   Informasi kegiatan
                 </h2>
                 <dl className="mt-5 space-y-4">
@@ -142,7 +142,7 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
                 <div className="mt-6 border-t-2 border-dashed border-forest/15 pt-5">
                   <Link
                     href="/galeri"
-                    className="inline-flex items-center gap-2 text-sm font-bold text-forest hover:text-forest-deep"
+                    className="inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-forest hover:text-forest-deep"
                   >
                     <Images className="h-4 w-4" aria-hidden="true" />
                     Lihat galeri kegiatan
@@ -153,7 +153,7 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
           </div>
 
           {albums.length > 0 ? (
-            <div className="mt-20 border-t border-ink/10 pt-10">
+            <div className="mt-20 border-t border-line pt-10">
               <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
                 Galeri kegiatan ini
               </h2>
