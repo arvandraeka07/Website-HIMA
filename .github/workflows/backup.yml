@@ -1,0 +1,66 @@
+name: Backup Mingguan & Keep-Alive
+
+on:
+  schedule:
+    # Setiap Minggu 19:00 UTC = Senin 02:00 WIB
+    - cron: "0 19 * * 0"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  backup:
+    name: Backup database & storage
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Jalankan backup
+        env:
+          SUPABASE_DB_URL: ${{ secrets.SUPABASE_DB_URL }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          BACKUP_RETENTION_DAYS: "84"
+          BACKUP_S3_BUCKET: ${{ secrets.BACKUP_S3_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          AWS_ENDPOINT_URL_S3: ${{ secrets.AWS_ENDPOINT_URL_S3 }}
+          AWS_DEFAULT_REGION: auto
+        run: npm run backup
+
+      - name: Simpan arsip sebagai artifact (retensi 84 hari / 12 minggu)
+        uses: actions/upload-artifact@v4
+        with:
+          name: hima-backup-${{ github.run_number }}
+          path: backups/hima-backup-*.tar.gz
+          retention-days: 84
+          if-no-files-found: error
+
+  keep-alive:
+    name: Keep-alive Supabase
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping health-check
+        env:
+          SITE_URL: ${{ secrets.SITE_URL }}
+        run: |
+          if [ -z "$SITE_URL" ]; then
+            echo "SITE_URL secret belum diisi — lewati keep-alive."
+            exit 0
+          fi
+          curl --fail --silent --show-error --max-time 30 "${SITE_URL%/}/api/health"
