@@ -14,9 +14,7 @@ interface AuthShellProps {
 export function AuthShell({ title, description, children, footer }: AuthShellProps) {
   return (
     <div className="on-dark relative flex min-h-screen flex-col overflow-hidden bg-forest text-cream">
-      <div className="hero-grid absolute inset-0 opacity-50" aria-hidden="true" />
       <StarDoodle className="pointer-events-none absolute right-[12%] top-28 hidden h-12 w-12 rotate-12 text-sun lg:block" />
-      <StarDoodle className="pointer-events-none absolute bottom-28 left-[8%] hidden h-7 w-7 -rotate-12 text-sun/70 md:block" />
       <div
         className="pointer-events-none absolute -right-32 bottom-0 hidden h-72 w-72 rounded-full bg-forest-deep/50 blur-3xl lg:block"
         aria-hidden="true"
@@ -30,7 +28,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
             </span>
             <span className="flex flex-col leading-none">
               <span className="font-display text-xl text-cream">HIMA</span>
-              <span className="mt-1 text-[10px] font-bold text-cream/65">Portal Pengurus</span>
+              <span className="mt-1 text-[10px] font-bold text-cream/80">Portal Pengurus</span>
             </span>
           </Link>
           <Link
@@ -57,7 +55,7 @@ export function AuthShell({ title, description, children, footer }: AuthShellPro
       </main>
 
       <footer className="relative z-10 border-t-2 border-cream/15">
-        <div className="container-editorial flex h-14 items-center justify-between text-xs text-cream/65">
+        <div className="container-editorial flex h-14 items-center justify-between text-xs text-cream/80">
           <span>© 2027 {SITE.name}</span>
           <span className="font-bold text-sun">Akses Terbatas</span>
         </div>

@@ -81,7 +81,7 @@ export function GalleryGrid({ items, albumTitle }: GalleryGridProps) {
                       </span>
                     </>
                   ) : (
-                    <span className="hero-grid flex h-full w-full items-center justify-center bg-forest text-xs text-cream/75">
+                    <span className="flex h-full w-full items-center justify-center bg-forest text-xs text-cream/80">
                       Media tidak tersedia
                     </span>
                   )}

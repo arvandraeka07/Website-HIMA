@@ -19,7 +19,20 @@ export function isSupabaseConfigured(): boolean {
   return getSupabaseConfig().configured;
 }
 
+/**
+ * URL publik situs untuk metadata/OG. Urutan: env eksplisit, domain produksi Vercel,
+ * URL deployment Vercel, lalu localhost untuk pengembangan.
+ */
 export function getSiteUrl(): string {
-  const raw = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").trim();
-  return raw.replace(/\/+$/, "");
+  const explicit = (process.env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (explicit) return explicit.replace(/\/+$/, "");
+
+  const vercel = (
+    process.env.VERCEL_PROJECT_PRODUCTION_URL ??
+    process.env.VERCEL_URL ??
+    ""
+  ).trim();
+  if (vercel) return `https://${vercel.replace(/^https?:\/\//, "").replace(/\/+$/, "")}`;
+
+  return "http://localhost:3000";
 }

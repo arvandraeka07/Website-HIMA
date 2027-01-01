@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
-import { SmileDoodle } from "./Doodles";
+import { BintangKampus } from "./BintangKampus";
 
 interface EmptyStateProps {
   title: string;
@@ -15,29 +15,28 @@ export function EmptyState({ title, description, action, tone = "light", classNa
   return (
     <div
       className={cn(
-        "flex flex-col items-start gap-4 rounded-[1.75rem] border-2 border-dashed px-6 py-10 sm:px-10 sm:py-12",
-        dark ? "border-cream/25 bg-white/[0.04]" : "border-forest/25 bg-forest-soft/50",
+        "flex flex-col items-start gap-5 rounded-2xl border border-dashed px-6 py-8 sm:flex-row sm:items-center sm:gap-7 sm:px-8 sm:py-9",
+        dark ? "border-cream/25 bg-white/[0.04]" : "border-forest/20 bg-forest-soft/40",
         className,
       )}
     >
-      <span
-        className={cn(
-          "flex h-12 w-12 -rotate-6 items-center justify-center rounded-2xl border-2",
-          dark ? "border-ink/20 bg-sun text-ink" : "border-ink/10 bg-sun text-ink",
-        )}
-        aria-hidden="true"
-      >
-        <SmileDoodle className="h-7 w-7" />
-      </span>
-      <h3 className={cn("font-display text-2xl leading-tight sm:text-[1.8rem]", dark ? "text-cream" : "text-ink")}>
-        {title}
-      </h3>
-      {description ? (
-        <p className={cn("max-w-xl text-sm leading-relaxed", dark ? "text-cream/75" : "text-muted")}>
-          {description}
-        </p>
-      ) : null}
-      {action ? <div className="mt-1">{action}</div> : null}
+      <BintangKampus className="h-16 w-16 shrink-0 -rotate-6" />
+      <div className="min-w-0">
+        <h3
+          className={cn(
+            "font-display text-2xl leading-tight sm:text-[1.7rem]",
+            dark ? "text-cream" : "text-ink",
+          )}
+        >
+          {title}
+        </h3>
+        {description ? (
+          <p className={cn("mt-2 max-w-xl text-[15px] leading-relaxed", dark ? "text-cream/80" : "text-muted")}>
+            {description}
+          </p>
+        ) : null}
+        {action ? <div className="mt-5">{action}</div> : null}
+      </div>
     </div>
   );
 }

@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight, Clock } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Reveal } from "@/components/ui/Reveal";
 import { Markdown } from "@/components/public/Markdown";
 import { NewsCard } from "@/components/public/cards";
 import { getSiteUrl } from "@/lib/supabase/config";
@@ -178,18 +177,13 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
           </div>
 
           {related.length > 0 ? (
-            <div className="mt-20 border-t-2 border-dashed border-line pt-12">
-              <Reveal>
-                <p className="eyebrow inline-flex rounded-full bg-forest-soft px-3 py-1.5 text-forest">
-                  Berita lainnya
-                </p>
-                <h2 className="mt-4 font-display text-4xl leading-[1.04] text-ink">Baca selanjutnya</h2>
-              </Reveal>
+            <div className="mt-20 border-t border-ink/10 pt-10">
+              <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+                Baca selanjutnya
+              </h2>
               <div className="mt-8 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-                {related.map((item, index) => (
-                  <Reveal key={item.id} delay={index * 0.06} className="h-full">
-                    <NewsCard article={item} />
-                  </Reveal>
+                {related.map((item) => (
+                  <NewsCard key={item.id} article={item} />
                 ))}
               </div>
             </div>

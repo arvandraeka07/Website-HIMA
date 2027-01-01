@@ -61,7 +61,7 @@ export function AdminShell({ role, fullName, email, signOut, children }: AdminSh
 
   const nav = (
     <nav aria-label="Navigasi dashboard" className="flex-1 space-y-1 overflow-y-auto px-3 py-5">
-      <p className="px-3 pb-2 text-[11px] font-bold tracking-[0.04em] text-cream/60">Menu</p>
+      <p className="px-3 pb-2 text-[11px] font-bold tracking-[0.04em] text-cream/80">Menu</p>
       {items.map((item) => {
         const Icon = ICONS[item.icon] ?? LayoutDashboard;
         const active = isActive(pathname, item.href);
@@ -79,7 +79,7 @@ export function AdminShell({ role, fullName, email, signOut, children }: AdminSh
             )}
           >
             <Icon
-              className={cn("h-4 w-4 shrink-0", active ? "text-forest" : "text-cream/55")}
+              className={cn("h-4 w-4 shrink-0", active ? "text-forest" : "text-cream/80")}
               aria-hidden="true"
             />
             {item.label}
@@ -96,7 +96,7 @@ export function AdminShell({ role, fullName, email, signOut, children }: AdminSh
       </span>
       <span className="flex flex-col leading-none">
         <span className="font-display text-xl text-cream">HIMA</span>
-        <span className="mt-1 text-[10px] font-bold text-cream/65">Dashboard Pengurus</span>
+        <span className="mt-1 text-[10px] font-bold text-cream/80">Dashboard Pengurus</span>
       </span>
     </Link>
   );
@@ -112,10 +112,10 @@ export function AdminShell({ role, fullName, email, signOut, children }: AdminSh
         </span>
         <div className="min-w-0">
           <p className="truncate text-sm font-bold text-cream">{fullName}</p>
-          <p className="truncate text-xs text-cream/65">{ROLE_LABELS[role]}</p>
+          <p className="truncate text-xs text-cream/80">{ROLE_LABELS[role]}</p>
         </div>
       </div>
-      <p className="mt-2 truncate px-0.5 text-[11px] text-cream/55" title={email}>
+      <p className="mt-2 truncate px-0.5 text-[11px] text-cream/80" title={email}>
         {email}
       </p>
       <div className="mt-4 flex items-center gap-2">

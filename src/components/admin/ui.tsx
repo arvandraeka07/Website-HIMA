@@ -90,7 +90,7 @@ export function AdminLinkButton({
 }
 
 export const adminInput =
-  "w-full rounded-xl border-2 border-ink/15 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-forest focus:outline-none disabled:bg-mist disabled:text-muted";
+  "w-full rounded-xl border-2 border-ink/15 bg-paper px-3.5 py-2.5 text-sm text-ink placeholder:text-muted transition-colors focus:border-forest focus:outline-none disabled:bg-mist disabled:text-muted";
 
 export const adminLabel = "mb-1.5 block text-xs font-bold text-forest";
 

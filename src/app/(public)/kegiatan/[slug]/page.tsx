@@ -4,7 +4,6 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, CalendarDays, Clock, Images, MapPin, UserRound } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Reveal } from "@/components/ui/Reveal";
 import { ActivityStatusBadge } from "@/components/ui/Badge";
 import { AlbumCard } from "@/components/public/cards";
 import { Markdown } from "@/components/public/Markdown";
@@ -154,18 +153,13 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
           </div>
 
           {albums.length > 0 ? (
-            <div className="mt-20 border-t-2 border-dashed border-line pt-12">
-              <Reveal>
-                <p className="eyebrow inline-flex rounded-full bg-forest-soft px-3 py-1.5 text-forest">
-                  Dokumentasi
-                </p>
-                <h2 className="mt-4 font-display text-4xl leading-[1.04] text-ink">Galeri kegiatan ini</h2>
-              </Reveal>
-              <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-20 border-t border-ink/10 pt-10">
+              <h2 className="font-display text-3xl leading-tight text-ink sm:text-4xl">
+                Galeri kegiatan ini
+              </h2>
+              <div className="mt-8 grid gap-7 px-1 sm:grid-cols-2 sm:px-2 lg:grid-cols-3">
                 {albums.map((album, index) => (
-                  <Reveal key={album.id} delay={index * 0.06} className="h-full">
-                    <AlbumCard album={album} />
-                  </Reveal>
+                  <AlbumCard key={album.id} album={album} tilt={index % 2 === 0 ? "left" : "right"} />
                 ))}
               </div>
             </div>

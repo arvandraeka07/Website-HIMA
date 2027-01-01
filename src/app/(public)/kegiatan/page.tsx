@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { CalendarDays } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Reveal } from "@/components/ui/Reveal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { Pagination } from "@/components/ui/Pagination";
 import { EventCard } from "@/components/public/cards";
@@ -55,51 +54,48 @@ export default async function KegiatanPage({
   const page = Number.isFinite(parsedPage) && parsedPage > 0 ? Math.trunc(parsedPage) : 1;
 
   const result = await getPublishedEvents({ filter, page, perPage: 6 });
+  const showFilter = result.total > 0 || filter !== "all";
 
   return (
     <>
       <PageHeader
         eyebrow="Kegiatan"
-        title={
-          <>
-            Agenda & <em className="highlight">kegiatan.</em>
-          </>
-        }
+        title="Agenda & kegiatan."
         description="Jadwal acara, program, dan kegiatan Himpunan Mahasiswa ITB AAS Indonesia."
       />
 
       <section className="bg-paper py-12 sm:py-16">
         <div className="container-editorial">
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
-            <nav aria-label="Filter waktu kegiatan" className="flex flex-wrap items-center gap-2">
-              {TABS.map((tab) => (
-                <Link
-                  key={tab.key}
-                  href={buildHref(tab.key)}
-                  aria-current={filter === tab.key ? "page" : undefined}
-                  className={cn(
-                    "rounded-full border-2 px-4 py-2 text-xs font-bold leading-none transition-colors",
-                    filter === tab.key
-                      ? "border-ink bg-forest text-cream"
-                      : "border-ink/10 bg-paper text-forest hover:border-forest/30 hover:bg-forest-soft",
-                  )}
-                >
-                  {tab.label}
-                </Link>
-              ))}
-            </nav>
-            <p className="text-sm text-muted" aria-live="polite">
-              {result.total > 0 ? `${result.total} kegiatan ditemukan.` : "Belum ada kegiatan."}
-            </p>
-          </div>
+          {showFilter ? (
+            <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+              <nav aria-label="Filter waktu kegiatan" className="flex flex-wrap items-center gap-2">
+                {TABS.map((tab) => (
+                  <Link
+                    key={tab.key}
+                    href={buildHref(tab.key)}
+                    aria-current={filter === tab.key ? "page" : undefined}
+                    className={cn(
+                      "rounded-full border px-4 py-2 text-xs font-bold leading-none transition-colors",
+                      filter === tab.key
+                        ? "border-forest bg-forest text-cream"
+                        : "border-ink/15 bg-paper text-forest hover:border-forest/40 hover:bg-forest-soft",
+                    )}
+                  >
+                    {tab.label}
+                  </Link>
+                ))}
+              </nav>
+              <p className="text-sm text-muted" aria-live="polite">
+                {result.total > 0 ? `${result.total} kegiatan ditemukan.` : "Belum ada kegiatan."}
+              </p>
+            </div>
+          ) : null}
 
           {result.items.length > 0 ? (
             <>
               <div className="mt-8 grid gap-5 lg:grid-cols-2">
-                {result.items.map((event, index) => (
-                  <Reveal key={event.id} delay={Math.min(index, 4) * 0.05} className="h-full">
-                    <EventCard event={event} />
-                  </Reveal>
+                {result.items.map((event) => (
+                  <EventCard key={event.id} event={event} />
                 ))}
               </div>
               <Pagination
@@ -110,7 +106,7 @@ export default async function KegiatanPage({
               />
             </>
           ) : (
-            <div className="mt-8">
+            <div className={showFilter ? "mt-8" : undefined}>
               <EmptyState
                 title={
                   filter === "upcoming"

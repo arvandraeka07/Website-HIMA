@@ -23,16 +23,17 @@
   --color-gold: #f0c24b;
   --color-gold-deep: #3a5a40;
   --color-gold-soft: #fbf0c8;
-  --color-muted: #5b6e5e;
+  /* Digelapkan agar lolos WCAG AA (≥4.5:1) di atas paper maupun forest-soft */
+  --color-muted: #526354;
   --color-muted-dark: #c9d6c9;
 
-  --color-success: #2f7d4f;
+  --color-success: #23683e;
   --color-success-soft: #dff1e2;
-  --color-warning: #946600;
+  --color-warning: #7a5200;
   --color-warning-soft: #fbf0c9;
-  --color-danger: #b3402f;
+  --color-danger: #a63828;
   --color-danger-soft: #fbe3dd;
-  --color-info: #2f6690;
+  --color-info: #2a5c85;
   --color-info-soft: #e2eef7;
 
   --radius-xs: 999px;
@@ -136,19 +137,10 @@
     font-weight: 600;
   }
 
-  /* Stabilo kuning: pita membulat di bagian bawah huruf, tebalnya konsisten di semua ukuran judul */
+  /* Satu-satunya aksen stabilo: kotak kuning di latar hijau gelap (hero, 404). */
   .highlight {
     font-style: normal;
     color: inherit;
-    background-image: linear-gradient(var(--color-sun), var(--color-sun));
-    background-repeat: no-repeat;
-    background-size: 100% 0.36em;
-    background-position: 0 calc(100% - 0.02em);
-    border-radius: 0.22em;
-    padding-inline: 0.14em;
-    margin-inline: -0.03em;
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
   }
 
   /* Di latar hijau gelap: kotak kuning penuh, tinggi kotak mengikuti skala huruf dan tidak menabrak baris lain */
@@ -241,21 +233,29 @@
     color: #fffdf5;
   }
 
-  /* Kartu zine: membulat, garis tegas, bayangan offset */
+  /* Kartu interaktif: garis tipis + bayangan offset tipis, tanpa kemiringan massal */
   .card-pop {
-    border-radius: 1.5rem;
-    border: 2px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 12%, transparent);
     background: var(--color-paper);
-    box-shadow: 4px 5px 0 0 color-mix(in srgb, var(--color-forest) 16%, transparent);
+    box-shadow: 2px 3px 0 0 color-mix(in srgb, var(--color-forest) 13%, transparent);
     transition:
-      transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-      box-shadow 0.28s ease,
-      border-color 0.28s ease;
+      transform 0.2s ease,
+      box-shadow 0.2s ease,
+      border-color 0.2s ease;
   }
 
   .card-pop:hover {
-    transform: translateY(-4px) rotate(-0.4deg);
-    box-shadow: 7px 9px 0 0 color-mix(in srgb, var(--color-forest) 26%, transparent);
+    transform: translateY(-2px);
+    border-color: color-mix(in srgb, var(--color-forest) 32%, transparent);
+    box-shadow: 4px 6px 0 0 color-mix(in srgb, var(--color-forest) 18%, transparent);
+  }
+
+  /* Kartu konten statis: datar, tanpa bayangan */
+  .card-flat {
+    border-radius: 1.25rem;
+    border: 1px solid color-mix(in srgb, var(--color-ink) 10%, transparent);
+    background: var(--color-paper);
   }
 
   .card-lift {
@@ -277,15 +277,6 @@
   .hero-grid {
     background-image: radial-gradient(rgba(255, 255, 255, 0.16) 1.6px, transparent 1.6px);
     background-size: 26px 26px;
-  }
-
-  /* Pola titik hijau untuk latar terang */
-  .dot-grid {
-    background-image: radial-gradient(
-      color-mix(in srgb, var(--color-forest) 22%, transparent) 1.6px,
-      transparent 1.6px
-    );
-    background-size: 24px 24px;
   }
 
   .link-line {
@@ -314,8 +305,8 @@
   /* Reveal ringan berbasis CSS (dikendalikan oleh komponen Reveal) */
   .reveal {
     transition:
-      opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
-      transform 0.6s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s),
+      transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0s);
   }
 
   .reveal.reveal-pending {

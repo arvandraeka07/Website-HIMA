@@ -2,10 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowUpRight, BookOpen } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
-import { Reveal } from "@/components/ui/Reveal";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ActivityStatusBadge } from "@/components/ui/Badge";
-import { getPublishedPrograms } from "@/lib/queries/public";
+import { getPublishedPrograms, type PublicProgram } from "@/lib/queries/public";
 import { formatDateRange } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -16,20 +15,27 @@ export const metadata: Metadata = {
 
 export const revalidate = 60;
 
-const CARD_TONES = ["bg-forest-soft", "bg-sun-soft", "bg-clay-soft", "bg-cream-deep"];
+function groupBySchedule(programs: PublicProgram[]) {
+  const groups: { label: string; items: PublicProgram[] }[] = [];
+  for (const program of programs) {
+    const label = program.schedule_label ?? "Jadwal menyusul";
+    const existing = groups.find((group) => group.label === label);
+    if (existing) existing.items.push(program);
+    else groups.push({ label, items: [program] });
+  }
+  return groups;
+}
 
 export default async function ProgramKerjaPage() {
   const programs = await getPublishedPrograms();
+  const timeline = groupBySchedule(programs);
+  const statuses = Array.from(new Set(programs.map((program) => program.program_status)));
 
   return (
     <>
       <PageHeader
         eyebrow="Program Kerja"
-        title={
-          <>
-            Rencana kerja <em className="highlight">2027.</em>
-          </>
-        }
+        title="Rencana kerja 2027."
         description="Program kerja Himpunan Mahasiswa ITB AAS Indonesia Tahun 2027 sebagaimana tercantum dalam lampiran Program Kerja AD/ART HIMA 2027."
       />
 
@@ -41,58 +47,61 @@ export default async function ProgramKerjaPage() {
               description="Program kerja yang telah dipublikasikan oleh pengurus akan tampil di halaman ini."
             />
           ) : (
-            <ol className="space-y-5">
-              {programs.map((program, index) => (
-                <li key={program.id}>
-                  <Reveal delay={Math.min(index, 4) * 0.06}>
-                    <article
-                      className={`card-pop group grid gap-5 p-5 sm:grid-cols-[auto_1fr] sm:items-start sm:gap-7 sm:p-7 ${CARD_TONES[index % CARD_TONES.length]}`}
-                    >
-                      <span className="flex h-14 w-14 -rotate-6 items-center justify-center rounded-full border-2 border-ink/15 bg-forest font-display text-xl text-cream transition-transform duration-300 group-hover:rotate-0">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+            <>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-sm text-muted">
+                <span className="font-semibold text-ink">Status program:</span>
+                {statuses.map((status) => (
+                  <ActivityStatusBadge key={status} status={status} />
+                ))}
+              </div>
 
-                      <div className="min-w-0">
-                        <div className="flex flex-wrap items-start justify-between gap-3">
-                          <h2 className="font-display text-[1.9rem] leading-[1.04] text-ink transition-colors group-hover:text-forest sm:text-4xl">
-                            {program.title}
-                          </h2>
-                          <ActivityStatusBadge status={program.program_status} />
-                        </div>
-                        {program.description ? (
-                          <p className="mt-3 max-w-3xl text-sm leading-relaxed text-ink-soft/80 sm:text-[15px]">
-                            {program.description}
-                          </p>
-                        ) : null}
-                        <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                          <span className="inline-flex items-center gap-2 rounded-full border-2 border-ink/10 bg-paper px-3.5 py-1.5 text-xs font-bold text-ink">
-                            {program.schedule_label ?? "Jadwal menyusul"}
-                          </span>
-                          {program.start_date ? (
-                            <span className="text-sm font-medium text-muted">
-                              {formatDateRange(program.start_date, program.end_date)}
-                            </span>
-                          ) : null}
-                        </div>
-                      </div>
-                    </article>
-                  </Reveal>
-                </li>
-              ))}
-            </ol>
+              <ol className="mt-10 space-y-10 border-l-2 border-forest/15 pl-6 sm:pl-8">
+                {timeline.map((group) => (
+                  <li key={group.label} className="relative">
+                    <span
+                      className="absolute -left-6 top-1.5 h-4 w-4 -translate-x-1/2 rounded-full border-2 border-forest bg-sun sm:-left-8"
+                      aria-hidden="true"
+                    />
+                    <h2 className="font-display text-2xl leading-none text-forest sm:text-[1.75rem]">
+                      {group.label}
+                    </h2>
+                    <ul className="mt-5 space-y-4">
+                      {group.items.map((program) => (
+                        <li key={program.id} className="card-flat px-5 py-5 sm:px-7 sm:py-6">
+                          <div className="flex flex-wrap items-baseline justify-between gap-x-5 gap-y-1">
+                            <h3 className="font-display text-[1.6rem] leading-tight text-ink sm:text-[1.9rem]">
+                              {program.title}
+                            </h3>
+                            {program.start_date ? (
+                              <span className="text-sm font-medium text-muted">
+                                {formatDateRange(program.start_date, program.end_date)}
+                              </span>
+                            ) : null}
+                          </div>
+                          {program.description ? (
+                            <p className="mt-3 max-w-3xl whitespace-pre-line text-[15px] leading-relaxed text-ink-soft">
+                              {program.description}
+                            </p>
+                          ) : (
+                            <p className="mt-2 text-sm leading-relaxed text-muted">
+                              Tujuan, sasaran, dan penanggung jawab program akan diumumkan pengurus.
+                            </p>
+                          )}
+                        </li>
+                      ))}
+                    </ul>
+                  </li>
+                ))}
+              </ol>
+            </>
           )}
 
-          <div className="mt-12 flex flex-col gap-6 rounded-[1.75rem] border-2 border-ink/10 bg-forest-soft/70 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
-            <div>
-              <p className="inline-flex rounded-full border-2 border-ink/10 bg-paper px-3 py-1 text-xs font-bold text-forest">
-                Sumber resmi
-              </p>
-              <p className="mt-3 max-w-2xl text-sm leading-relaxed text-ink-soft/80">
-                Daftar program kerja di atas mengacu pada lampiran Program Kerja AD/ART HIMA 2027.
-                Perubahan jadwal dan detail pelaksanaan diumumkan melalui kanal resmi HIMA.
-              </p>
-            </div>
-            <Link href="/dokumen" className="btn-pop shrink-0">
+          <div className="mt-12 flex flex-col gap-4 border-t border-ink/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <p className="max-w-2xl text-sm leading-relaxed text-muted">
+              Sumber: lampiran Program Kerja AD/ART HIMA 2027. Perubahan jadwal diumumkan melalui kanal
+              resmi HIMA.
+            </p>
+            <Link href="/dokumen" className="btn-soft shrink-0 self-start sm:self-auto">
               <BookOpen className="h-4 w-4" aria-hidden="true" />
               Lihat AD/ART
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />

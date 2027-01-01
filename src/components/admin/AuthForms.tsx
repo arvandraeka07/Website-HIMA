@@ -11,7 +11,7 @@ import {
 } from "@/app/admin/auth-actions";
 
 const inputClass =
-  "w-full rounded-xl border-2 border-ink/15 bg-paper px-4 py-3 text-sm text-ink placeholder:text-muted/60 transition-colors focus:border-forest focus:outline-none";
+  "w-full rounded-xl border-2 border-ink/15 bg-paper px-4 py-3 text-sm text-ink placeholder:text-muted transition-colors focus:border-forest focus:outline-none";
 const labelClass = "mb-2 block text-xs font-bold text-forest";
 const submitClass =
   "inline-flex w-full items-center justify-center gap-2 rounded-full border-2 border-ink bg-forest px-5 py-3.5 text-sm font-bold text-cream shadow-[3px_4px_0_0_var(--color-ink)] transition-transform hover:-translate-y-0.5 hover:bg-forest-deep disabled:cursor-not-allowed disabled:opacity-60";

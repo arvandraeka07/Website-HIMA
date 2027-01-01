@@ -24,8 +24,11 @@ const jetbrains = JetBrains_Mono({
   preload: false,
 });
 
+const siteUrl = getSiteUrl();
+const shareImage = `${siteUrl}/images/logo-hima.png`;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(getSiteUrl()),
+  metadataBase: new URL(siteUrl),
   title: {
     default: `${SITE.name} — Portal Resmi`,
     template: `%s | ${SITE.shortName}`,
@@ -48,13 +51,13 @@ export const metadata: Metadata = {
     siteName: SITE.name,
     title: `${SITE.name} — Portal Resmi`,
     description: SITE.description,
-    images: [{ url: "/images/logo-hima.png", width: 640, height: 640, alt: `Lambang ${SITE.name}` }],
+    images: [{ url: shareImage, width: 640, height: 640, alt: `Lambang ${SITE.name}` }],
   },
   twitter: {
     card: "summary",
     title: `${SITE.name} — Portal Resmi`,
     description: SITE.description,
-    images: ["/images/logo-hima.png"],
+    images: [shareImage],
   },
 };
 
