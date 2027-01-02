@@ -12,7 +12,7 @@ Animasi memakai CSS + IntersectionObserver tanpa pustaka animasi tambahan. Targe
   pernah dikirim ke browser.
 
 > **Kebijakan data**: seluruh nama, klaim, dan tanggal harus berasal dari sumber resmi yang terverifikasi
-> (AD/ART HIMA 2027 → Instagram resmi `@hima_itbaas` → `itbaas.ac.id` → pengurus yang terkonfirmasi).
+> (AD/ART HIMA 2027 & Susunan Kepengurusan HIMA 2026/2027 → Instagram resmi `@hima_itbaas` → `itbaas.ac.id` → pengurus yang terkonfirmasi).
 > Jangan mengarang data. Bila data belum ada, situs menampilkan keadaan kosong yang jujur, bukan konten fiktif.
 > Situs juga tetap berjalan memakai data fallback terverifikasi saat environment Supabase belum diisi.
 

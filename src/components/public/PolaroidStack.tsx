@@ -16,7 +16,7 @@ const CARD_COUNT = STACK_POSITIONS.length;
 const CARD_LABELS = [
   "Lambang Resmi HIMA",
   "Sejak 18 Oktober 2020",
-  "Organisasi tingkat jurusan, menaungi lima HMP",
+  "Organisasi tingkat jurusan, menaungi enam HMP",
   "Empat program kerja tahun 2027",
 ];
 
@@ -66,7 +66,7 @@ function PolaroidBody({ index }: { index: number }) {
           jurusan
         </span>
         <span className="block text-xs font-semibold leading-snug text-ink/80">
-          Bekerja sama dengan BEM dan menaungi lima HMP.
+          Bekerja sama dengan BEM dan menaungi enam HMP.
         </span>
       </span>
     );

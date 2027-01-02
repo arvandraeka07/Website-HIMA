@@ -668,6 +668,14 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     logo_url: null,
   },
   {
+    id: "fallback-himej",
+    name: "HIMEJ",
+    full_name: "Himpunan Mahasiswa Program Studi S1 Manajemen",
+    slug: "himej",
+    description: null,
+    logo_url: null,
+  },
+  {
     id: "fallback-ekonomi-syariah",
     name: "HMP Ekonomi Syariah",
     full_name: "Himpunan Mahasiswa Program Studi S1 Ekonomi Syariah",

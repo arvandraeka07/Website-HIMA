@@ -252,8 +252,8 @@ export default async function HomePage() {
           <div className="on-dark rounded-2xl bg-forest-deep px-6 py-11 text-cream sm:px-10 sm:py-12">
             <SectionHeading
               tone="dark"
-              title="Lima himpunan, satu ekosistem."
-              description="HIMA ITB AAS Indonesia bersama lima Himpunan Mahasiswa Program Studi (HMP) bergerak dalam ekosistem kemahasiswaan Institut Teknologi Bisnis AAS Indonesia."
+              title="Enam himpunan, satu ekosistem."
+              description="HIMA ITB AAS Indonesia bersama enam Himpunan Mahasiswa Program Studi (HMP) bergerak dalam ekosistem kemahasiswaan Institut Teknologi Bisnis AAS Indonesia."
             />
 
             <ul className="mt-10 flex flex-wrap gap-x-4 gap-y-5 sm:gap-x-5">

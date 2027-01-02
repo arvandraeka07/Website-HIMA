@@ -79,7 +79,7 @@ export default function TentangPage() {
               </dl>
             </div>
             <p className="mt-3 px-1 text-xs leading-relaxed text-muted">
-              Sumber: AD/ART HIMA ITB AAS Indonesia Tahun 2027.
+              Sumber: AD/ART HIMA ITB AAS Indonesia Tahun 2027 dan Susunan Kepengurusan HIMA 2026/2027.
             </p>
           </div>
         </div>
@@ -174,7 +174,7 @@ export default function TentangPage() {
             <SectionHeading
               tone="dark"
               title="Himpunan Mahasiswa Program Studi."
-              description="HIMA ITB AAS Indonesia menaungi lima Himpunan Mahasiswa Program Studi sebagaimana tercantum dalam Pasal 11 Anggaran Rumah Tangga HIMA."
+              description="HIMA ITB AAS Indonesia menaungi enam Himpunan Mahasiswa Program Studi sebagaimana tercantum dalam Pasal 11 Anggaran Rumah Tangga HIMA dan Susunan Kepengurusan HIMA 2026/2027."
             />
             <div className="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {ASSOCIATIONS.map((association) => (
@@ -187,13 +187,13 @@ export default function TentangPage() {
                   <p className="mt-auto pt-6 text-xs font-semibold text-sun">{association.program}</p>
                 </div>
               ))}
-              <div className="flex h-full flex-col justify-between rounded-2xl bg-sun p-6 text-ink">
+              <div className="flex h-full flex-col justify-between rounded-2xl bg-sun p-6 text-ink sm:col-span-2 sm:flex-row sm:items-center sm:gap-6 lg:col-span-3">
                 <p className="font-display text-2xl leading-tight text-ink">
                   Ingin tahu program kerja HIMA?
                 </p>
                 <Link
                   href="/program-kerja"
-                  className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-forest-deep"
+                  className="group mt-8 inline-flex min-h-[44px] items-center gap-2 text-sm font-bold text-forest-deep sm:mt-0"
                 >
                   Lihat program kerja 2027
                   <span className="flex h-7 w-7 items-center justify-center rounded-full bg-forest text-cream transition-transform duration-200 group-hover:translate-x-1">

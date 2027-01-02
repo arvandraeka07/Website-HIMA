@@ -25,8 +25,11 @@ interface LanyardCardProps {
 
 export function LanyardCard({ position, groupTitle, periodLabel, emphasis = false }: LanyardCardProps) {
   const [flipped, setFlipped] = useState(false);
-  const member = position.members[0];
-  const isEmpty = !member;
+  const members = position.members;
+  const member = members[0];
+  const isEmpty = members.length === 0;
+  const isMulti = members.length > 1;
+  const memberNames = members.map((item) => item.full_name).join(", ");
 
   return (
     <div className="lanyard-scene">
@@ -44,7 +47,7 @@ export function LanyardCard({ position, groupTitle, periodLabel, emphasis = fals
         aria-label={
           isEmpty
             ? `Kartu ID ${position.title}, jabatan belum terisi. Klik untuk membalik kartu.`
-            : `Kartu ID ${position.title}, ${member.full_name}. Klik untuk membalik kartu.`
+            : `Kartu ID ${position.title}, ${memberNames}. Klik untuk membalik kartu.`
         }
         className="lanyard-inner group block h-[21rem] w-full cursor-pointer text-left focus-visible:outline-offset-4 sm:h-[22rem]"
         data-flipped={flipped}
@@ -63,56 +66,99 @@ export function LanyardCard({ position, groupTitle, periodLabel, emphasis = fals
             {position.title}
           </span>
 
-          <span className="flex flex-1 items-center justify-center py-3">
-            {member ? (
-              member.photo_url ? (
-                <Image
-                  src={member.photo_url}
-                  alt={`Foto ${member.full_name}`}
-                  width={emphasis ? 128 : 112}
-                  height={emphasis ? 128 : 112}
-                  className={cn(
-                    "shrink-0 rounded-2xl border border-line object-cover",
-                    emphasis ? "h-28 w-28 sm:h-32 sm:w-32" : "h-24 w-24 sm:h-28 sm:w-28",
-                  )}
-                />
-              ) : (
+          {isEmpty ? (
+            <>
+              <span className="flex flex-1 items-center justify-center py-3">
                 <span
-                  className={cn(
-                    "flex shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-sun font-display text-ink",
-                    emphasis ? "h-28 w-28 text-4xl sm:h-32 sm:w-32" : "h-24 w-24 text-3xl sm:h-28 sm:w-28",
-                  )}
+                  className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-dashed border-ink/30 bg-paper/70 text-forest/70 sm:h-28 sm:w-28"
                   aria-hidden="true"
                 >
-                  {getInitials(member.full_name)}
+                  <UserRound className="h-10 w-10" strokeWidth={1.6} />
                 </span>
-              )
-            ) : (
-              <span
-                className="flex h-24 w-24 shrink-0 items-center justify-center rounded-2xl border border-dashed border-ink/30 bg-paper/70 text-forest/70 sm:h-28 sm:w-28"
-                aria-hidden="true"
-              >
-                <UserRound className="h-10 w-10" strokeWidth={1.6} />
               </span>
-            )}
-          </span>
-
-          <span className="block">
-            {member ? (
-              <span
-                className={cn(
-                  "block font-display leading-[1.1] text-ink",
-                  emphasis ? "text-[1.55rem] sm:text-[1.7rem]" : "text-[1.35rem]",
+              <span className="block">
+                <span className="block font-display text-[1.3rem] leading-tight text-ink/70">
+                  Menunggu pengurus
+                </span>
+              </span>
+            </>
+          ) : isMulti ? (
+            <>
+              <span className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                {members.map((item) =>
+                  item.photo_url ? (
+                    <Image
+                      key={item.id}
+                      src={item.photo_url}
+                      alt={`Foto ${item.full_name}`}
+                      width={56}
+                      height={56}
+                      className="h-14 w-14 shrink-0 rounded-2xl border-2 border-ink object-cover"
+                    />
+                  ) : (
+                    <span
+                      key={item.id}
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-sun font-display text-lg text-ink"
+                      aria-hidden="true"
+                    >
+                      {getInitials(item.full_name)}
+                    </span>
+                  ),
                 )}
-              >
-                {member.full_name}
               </span>
-            ) : (
-              <span className="block font-display text-[1.3rem] leading-tight text-ink/70">
-                Menunggu pengurus
+              <span className="mt-4 block flex-1 space-y-1.5">
+                {members.map((item) => (
+                  <span
+                    key={item.id}
+                    className="flex items-start gap-2 text-[13px] font-bold leading-snug text-ink"
+                  >
+                    <span
+                      className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest"
+                      aria-hidden="true"
+                    />
+                    <span className="min-w-0">{item.full_name}</span>
+                  </span>
+                ))}
               </span>
-            )}
-          </span>
+            </>
+          ) : (
+            <>
+              <span className="flex flex-1 items-center justify-center py-3">
+                {member.photo_url ? (
+                  <Image
+                    src={member.photo_url}
+                    alt={`Foto ${member.full_name}`}
+                    width={emphasis ? 128 : 112}
+                    height={emphasis ? 128 : 112}
+                    className={cn(
+                      "shrink-0 rounded-2xl border border-line object-cover",
+                      emphasis ? "h-28 w-28 sm:h-32 sm:w-32" : "h-24 w-24 sm:h-28 sm:w-28",
+                    )}
+                  />
+                ) : (
+                  <span
+                    className={cn(
+                      "flex shrink-0 items-center justify-center rounded-2xl border-2 border-ink bg-sun font-display text-ink",
+                      emphasis ? "h-28 w-28 text-4xl sm:h-32 sm:w-32" : "h-24 w-24 text-3xl sm:h-28 sm:w-28",
+                    )}
+                    aria-hidden="true"
+                  >
+                    {getInitials(member.full_name)}
+                  </span>
+                )}
+              </span>
+              <span className="block">
+                <span
+                  className={cn(
+                    "block font-display leading-[1.1] text-ink",
+                    emphasis ? "text-[1.55rem] sm:text-[1.7rem]" : "text-[1.35rem]",
+                  )}
+                >
+                  {member.full_name}
+                </span>
+              </span>
+            </>
+          )}
 
           <span className="mt-4 flex items-center justify-between gap-2 border-t border-dashed border-line pt-3 text-[11px] font-semibold text-muted">
             <span>Periode {periodLabel}</span>
@@ -159,7 +205,7 @@ export function LanyardCard({ position, groupTitle, periodLabel, emphasis = fals
                   )}
                   aria-hidden="true"
                 />
-                {isEmpty ? "Menunggu pengurus" : "Jabatan terisi"}
+                {isEmpty ? "Menunggu pengurus" : isMulti ? `${members.length} pengurus` : "Jabatan terisi"}
               </span>
             </span>
           </span>

@@ -90,7 +90,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               </p>
             ) : null}
             <p className="text-xs leading-relaxed text-cream/80">
-              Didirikan {SITE.founded}. Data resmi mengacu pada AD/ART HIMA 2027.
+              Didirikan {SITE.founded}. Data resmi mengacu pada AD/ART HIMA 2027 dan Susunan Kepengurusan 2026/2027.
             </p>
           </address>
         </div>

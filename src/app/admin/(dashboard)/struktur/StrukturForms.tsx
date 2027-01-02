@@ -42,7 +42,7 @@ export function PeriodForm({ initial }: { initial?: PeriodValues }) {
             defaultValue={initial?.label ?? ""}
             required
             maxLength={60}
-            placeholder="2027"
+            placeholder="2026/2027"
             className={adminInput}
           />
         </Field>
