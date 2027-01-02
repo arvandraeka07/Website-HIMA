@@ -64,69 +64,112 @@ export const LOGO_MEANING = [
   },
 ];
 
+export const HMP_LOGOS: Record<string, string> = {
+  formasi: "/images/hmp/formasi.webp",
+  himej: "/images/hmp/himej.webp",
+  "hmp-ekonomi-syariah": "/images/hmp/hmp-ekonomi-syariah.webp",
+  "hmp-kebijakan-manajemen-pajak": "/images/hmp/hmp-kebijakan-manajemen-pajak.webp",
+  himatika: "/images/hmp/himatika.webp",
+  "hipma-hukum": "/images/hmp/hipma-hukum.webp",
+};
+
 export const ASSOCIATIONS = [
   {
     name: "FORMASI",
     full_name: "Himpunan Mahasiswa Program Studi S1 Akuntansi & D3 Akuntansi",
     program: "S1 Akuntansi & D3 Akuntansi",
     slug: "formasi",
+    logo: HMP_LOGOS.formasi,
   },
   {
     name: "HIMEJ",
     full_name: "Himpunan Mahasiswa Program Studi S1 Manajemen",
     program: "S1 Manajemen",
     slug: "himej",
+    logo: HMP_LOGOS.himej,
   },
   {
     name: "HMP Ekonomi Syariah",
     full_name: "Himpunan Mahasiswa Program Studi S1 Ekonomi Syariah",
     program: "S1 Ekonomi Syariah",
     slug: "hmp-ekonomi-syariah",
+    logo: HMP_LOGOS["hmp-ekonomi-syariah"],
   },
   {
     name: "HMP Kebijakan dan Manajemen Pajak",
     full_name: "Himpunan Mahasiswa Program Studi D4 Kebijakan dan Manajemen Pajak",
     program: "D4 Kebijakan dan Manajemen Pajak",
     slug: "hmp-kebijakan-manajemen-pajak",
+    logo: HMP_LOGOS["hmp-kebijakan-manajemen-pajak"],
   },
   {
     name: "HIMATIKA",
     full_name: "Himpunan Mahasiswa Program Studi S1 Informatika",
     program: "S1 Informatika",
     slug: "himatika",
+    logo: HMP_LOGOS.himatika,
   },
   {
     name: "HIPMA HUKUM",
     full_name: "Himpunan Mahasiswa Program Studi S1 Hukum",
     program: "S1 Hukum",
     slug: "hipma-hukum",
+    logo: HMP_LOGOS["hipma-hukum"],
   },
 ];
 
 export const VERIFIED_PROGRAMS = [
   {
+    title: "Webinar FEB",
+    description: "Agenda HMP FEB (Fakultas Ekonomi dan Bisnis).",
+    schedule_label: "April 2027",
+    program_status: "planned" as const,
+    sort_order: 1,
+  },
+  {
+    title: "Baksos",
+    description: "Agenda HMP FEB (Fakultas Ekonomi dan Bisnis).",
+    schedule_label: "Mei 2027",
+    program_status: "planned" as const,
+    sort_order: 2,
+  },
+  {
+    title: "E-Sport",
+    description: "Agenda HMP Informatika (HIMATIKA).",
+    schedule_label: "Juli 2027",
+    program_status: "planned" as const,
+    sort_order: 3,
+  },
+  {
     title: "Bazar",
     schedule_label: "Agustus 2027",
     program_status: "planned" as const,
-    sort_order: 1,
+    sort_order: 4,
   },
   {
     title: "Open Recruitment (OPREC)",
     schedule_label: "Agustus 2027",
     program_status: "planned" as const,
-    sort_order: 2,
+    sort_order: 5,
   },
   {
     title: "Pemilu",
     schedule_label: "Oktober 2027",
     program_status: "planned" as const,
-    sort_order: 3,
+    sort_order: 6,
+  },
+  {
+    title: "Seminar Ekonomi Syariah",
+    description: "Agenda HMP Ekonomi Syariah.",
+    schedule_label: "November 2027",
+    program_status: "planned" as const,
+    sort_order: 7,
   },
   {
     title: "LDKM & Makrab",
     schedule_label: "Desember 2027",
     program_status: "planned" as const,
-    sort_order: 4,
+    sort_order: 8,
   },
 ];
 

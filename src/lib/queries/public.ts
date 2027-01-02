@@ -2,6 +2,7 @@ import { createPublicClient } from "@/lib/supabase/public";
 import { DEFAULT_SETTINGS } from "@/lib/constants";
 import {
   FALLBACK_STRUCTURE,
+  HMP_LOGOS,
   STRUCTURE_GROUP_ORDER,
   VERIFIED_PROGRAMS,
 } from "@/lib/verified-data";
@@ -122,7 +123,7 @@ export interface PublicAssociation {
 const FALLBACK_PROGRAMS: PublicProgram[] = VERIFIED_PROGRAMS.map((program, index) => ({
   id: `fallback-program-${index + 1}`,
   title: program.title,
-  description: null,
+  description: program.description ?? null,
   schedule_label: program.schedule_label,
   start_date: null,
   end_date: null,
@@ -665,7 +666,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi S1 Akuntansi & D3 Akuntansi",
     slug: "formasi",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS.formasi,
   },
   {
     id: "fallback-himej",
@@ -673,7 +674,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi S1 Manajemen",
     slug: "himej",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS.himej,
   },
   {
     id: "fallback-ekonomi-syariah",
@@ -681,7 +682,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi S1 Ekonomi Syariah",
     slug: "hmp-ekonomi-syariah",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS["hmp-ekonomi-syariah"],
   },
   {
     id: "fallback-kebijakan-pajak",
@@ -689,7 +690,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi D4 Kebijakan dan Manajemen Pajak",
     slug: "hmp-kebijakan-manajemen-pajak",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS["hmp-kebijakan-manajemen-pajak"],
   },
   {
     id: "fallback-himatika",
@@ -697,7 +698,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi S1 Informatika",
     slug: "himatika",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS.himatika,
   },
   {
     id: "fallback-hipma-hukum",
@@ -705,7 +706,7 @@ const FALLBACK_ASSOCIATIONS: PublicAssociation[] = [
     full_name: "Himpunan Mahasiswa Program Studi S1 Hukum",
     slug: "hipma-hukum",
     description: null,
-    logo_url: null,
+    logo_url: HMP_LOGOS["hipma-hukum"],
   },
 ];
 

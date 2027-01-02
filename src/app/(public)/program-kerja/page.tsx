@@ -8,7 +8,7 @@ import { pageMetadata } from "@/lib/seo";
 export const metadata: Metadata = pageMetadata({
   title: "Program Kerja",
   description:
-    "Program kerja HIMA ITB AAS Indonesia Tahun 2027: Bazar, Open Recruitment (OPREC), Pemilu, serta LDKM & Makrab.",
+    "Program kerja HIMA ITB AAS Indonesia Tahun 2027: Webinar FEB, Baksos, E-Sport HIMATIKA, Bazar, Open Recruitment (OPREC), Pemilu, Seminar Ekonomi Syariah, serta LDKM & Makrab.",
   path: "/program-kerja",
 });
 

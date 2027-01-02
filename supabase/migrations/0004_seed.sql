@@ -121,17 +121,17 @@ $$;
 -- ---------------------------------------------------------------------------
 -- Ekosistem HMP
 -- ---------------------------------------------------------------------------
-insert into public.associations (name, full_name, slug, sort_order)
-select v.name, v.full_name, v.slug, v.sort_order
+insert into public.associations (name, full_name, slug, logo_url, sort_order)
+select v.name, v.full_name, v.slug, v.logo_url, v.sort_order
 from (
   values
-    ('FORMASI', 'Himpunan Mahasiswa Program Studi S1 Akuntansi & D3 Akuntansi', 'formasi', 1),
-    ('HIMEJ', 'Himpunan Mahasiswa Program Studi S1 Manajemen', 'himej', 2),
-    ('HMP Ekonomi Syariah', 'Himpunan Mahasiswa Program Studi S1 Ekonomi Syariah', 'hmp-ekonomi-syariah', 3),
-    ('HMP Kebijakan dan Manajemen Pajak', 'Himpunan Mahasiswa Program Studi D4 Kebijakan dan Manajemen Pajak', 'hmp-kebijakan-manajemen-pajak', 4),
-    ('HIMATIKA', 'Himpunan Mahasiswa Program Studi S1 Informatika', 'himatika', 5),
-    ('HIPMA HUKUM', 'Himpunan Mahasiswa Program Studi S1 Hukum', 'hipma-hukum', 6)
-) as v(name, full_name, slug, sort_order)
+    ('FORMASI', 'Himpunan Mahasiswa Program Studi S1 Akuntansi & D3 Akuntansi', 'formasi', '/images/hmp/formasi.webp', 1),
+    ('HIMEJ', 'Himpunan Mahasiswa Program Studi S1 Manajemen', 'himej', '/images/hmp/himej.webp', 2),
+    ('HMP Ekonomi Syariah', 'Himpunan Mahasiswa Program Studi S1 Ekonomi Syariah', 'hmp-ekonomi-syariah', '/images/hmp/hmp-ekonomi-syariah.webp', 3),
+    ('HMP Kebijakan dan Manajemen Pajak', 'Himpunan Mahasiswa Program Studi D4 Kebijakan dan Manajemen Pajak', 'hmp-kebijakan-manajemen-pajak', '/images/hmp/hmp-kebijakan-manajemen-pajak.webp', 4),
+    ('HIMATIKA', 'Himpunan Mahasiswa Program Studi S1 Informatika', 'himatika', '/images/hmp/himatika.webp', 5),
+    ('HIPMA HUKUM', 'Himpunan Mahasiswa Program Studi S1 Hukum', 'hipma-hukum', '/images/hmp/hipma-hukum.webp', 6)
+) as v(name, full_name, slug, logo_url, sort_order)
 where not exists (
   select 1 from public.associations a
   where a.slug = v.slug and a.deleted_at is null
@@ -141,15 +141,19 @@ where not exists (
 -- Program kerja HIMA 2027 (lampiran Program Kerja AD/ART)
 -- ---------------------------------------------------------------------------
 insert into public.work_programs
-  (period_id, title, schedule_label, program_status, publish_status, is_featured, sort_order)
-select p.id, v.title, v.schedule_label, 'planned', 'published', true, v.sort_order
+  (period_id, title, description, schedule_label, program_status, publish_status, is_featured, sort_order)
+select p.id, v.title, v.description, v.schedule_label, 'planned', 'published', true, v.sort_order
 from (
   values
-    ('Bazar', 'Agustus 2027', 1),
-    ('Open Recruitment (OPREC)', 'Agustus 2027', 2),
-    ('Pemilu', 'Oktober 2027', 3),
-    ('LDKM & Makrab', 'Desember 2027', 4)
-) as v(title, schedule_label, sort_order)
+    ('Webinar FEB', 'Agenda HMP FEB (Fakultas Ekonomi dan Bisnis).', 'April 2027', 1),
+    ('Baksos', 'Agenda HMP FEB (Fakultas Ekonomi dan Bisnis).', 'Mei 2027', 2),
+    ('E-Sport', 'Agenda HMP Informatika (HIMATIKA).', 'Juli 2027', 3),
+    ('Bazar', null, 'Agustus 2027', 4),
+    ('Open Recruitment (OPREC)', null, 'Agustus 2027', 5),
+    ('Pemilu', null, 'Oktober 2027', 6),
+    ('Seminar Ekonomi Syariah', 'Agenda HMP Ekonomi Syariah.', 'November 2027', 7),
+    ('LDKM & Makrab', null, 'Desember 2027', 8)
+) as v(title, description, schedule_label, sort_order)
 cross join lateral (
   select id from public.organization_periods where label = '2026/2027' limit 1
 ) as p

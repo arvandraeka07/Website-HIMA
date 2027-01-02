@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -6,7 +7,7 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { AlbumCard, NewsCard } from "@/components/public/cards";
 import { PolaroidStack } from "@/components/public/PolaroidStack";
 import { SITE } from "@/lib/constants";
-import { ORGANIZATION_FUNCTIONS } from "@/lib/verified-data";
+import { HMP_LOGOS, ORGANIZATION_FUNCTIONS } from "@/lib/verified-data";
 import {
   getLatestNews,
   getPublicAlbums,
@@ -35,8 +36,7 @@ export default async function HomePage() {
   ]);
 
   const previewAlbums = albums.slice(0, 3);
-  const previewPrograms = programs.slice(0, 4);
-  const groupedPrograms = previewPrograms.reduce<Array<{ label: string; titles: string[] }>>(
+  const groupedPrograms = programs.reduce<Array<{ label: string; titles: string[] }>>(
     (groups, program) => {
       const label = program.schedule_label ?? "Jadwal menyusul";
       const existing = groups.find((group) => group.label === label);
@@ -57,7 +57,7 @@ export default async function HomePage() {
               Himpunan Mahasiswa · ITB AAS Indonesia
             </p>
             <h1 className="mt-5 font-display text-[2.35rem] leading-[1.02] tracking-[-0.035em] text-ink sm:text-[3.6rem] sm:leading-[0.98] lg:text-[4.35rem] lg:leading-[0.96]">
-              Kuliah jalan, organisasi jalan, temennya nambah.
+              Belajar di kelas, bertumbuh di organisasi.
             </h1>
             <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
               {SITE.heroDescription}
@@ -121,8 +121,8 @@ export default async function HomePage() {
         <div className="container-editorial">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              title="Empat agenda, satu arah."
-              description="Program kerja HIMA Tahun 2027 sebagaimana tercantum dalam lampiran AD/ART HIMA 2027."
+              title="Delapan agenda, satu arah."
+              description="Program kerja HIMA Tahun 2027 sebagaimana tercantum dalam lampiran AD/ART HIMA 2027, ditambah agenda HMP."
             />
             <Link href="/program-kerja" prefetch={false} className="btn-soft shrink-0 self-start sm:self-auto">
               Semua program kerja
@@ -257,31 +257,42 @@ export default async function HomePage() {
             />
 
             <ul className="mt-10 flex flex-wrap gap-x-4 gap-y-5 sm:gap-x-5">
-              {associations.map((association, index) => (
-                <li
-                  key={association.id}
-                  style={
-                    {
-                      "--tilt": STICKER_TILTS[index % STICKER_TILTS.length],
-                    } as CSSProperties
-                  }
-                  className={cn(
-                    "sticker flex min-h-[112px] w-[calc(50%-0.5rem)] flex-col justify-between rounded-xl border-2 border-ink px-4 py-4 shadow-[3px_4px_0_0_rgba(0,0,0,0.4)] sm:w-auto sm:min-w-[168px] sm:flex-1",
-                    STICKER_TONES[index % STICKER_TONES.length],
-                  )}
-                >
-                  <span className="font-display text-[1.3rem] leading-[1.05] text-ink sm:text-[1.45rem]">
-                    {association.name}
-                  </span>
-                  <span className="mt-5 block text-[11px] font-semibold leading-snug text-ink/75">
-                    {association.full_name.replace(/^Himpunan Mahasiswa Program Studi\s*/i, "")}
-                  </span>
-                </li>
-              ))}
+              {associations.map((association, index) => {
+                const logo = association.logo_url ?? HMP_LOGOS[association.slug];
+                return (
+                  <li
+                    key={association.id}
+                    style={
+                      {
+                        "--tilt": STICKER_TILTS[index % STICKER_TILTS.length],
+                      } as CSSProperties
+                    }
+                    className={cn(
+                      "sticker flex min-h-[176px] w-[calc(50%-0.5rem)] flex-col rounded-xl border-2 border-ink p-3 shadow-[3px_4px_0_0_rgba(0,0,0,0.4)] sm:w-auto sm:min-w-[178px] sm:flex-1",
+                      STICKER_TONES[index % STICKER_TONES.length],
+                    )}
+                  >
+                    {logo ? (
+                      <span className="flex h-24 w-full shrink-0 items-center justify-center rounded-lg bg-white p-2.5">
+                        <Image
+                          src={logo}
+                          alt={`Logo ${association.name}`}
+                          width={160}
+                          height={160}
+                          className="h-full w-full object-contain"
+                        />
+                      </span>
+                    ) : null}
+                    <span className="mt-3 font-display text-[1.15rem] leading-[1.08] text-ink sm:text-[1.25rem]">
+                      {association.name}
+                    </span>
+                    <span className="mt-auto block pt-1.5 text-[11px] font-semibold leading-snug text-ink/75">
+                      {association.full_name.replace(/^Himpunan Mahasiswa Program Studi\s*/i, "")}
+                    </span>
+                  </li>
+                );
+              })}
             </ul>
-            <p className="mt-6 text-xs font-medium text-cream/75">
-              Stiker huruf sementara. Logo resmi tiap HMP menyusul.
-            </p>
           </div>
         </div>
       </section>

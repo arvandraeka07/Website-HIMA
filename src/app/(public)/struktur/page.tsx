@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { LanyardCard, type LanyardPosition } from "@/components/public/LanyardCards";
 import { getPublicStructure } from "@/lib/queries/public";
 import { SITE } from "@/lib/constants";
 import { pageMetadata } from "@/lib/seo";
-import { HMP_GROUP_NAME, VERIFIED_HMP } from "@/lib/verified-data";
+import { HMP_GROUP_NAME, HMP_LOGOS, VERIFIED_HMP } from "@/lib/verified-data";
 import type { PublicStructure } from "@/types/content";
 
 export const metadata: Metadata = pageMetadata({
@@ -21,6 +22,7 @@ type StructureGroup = PublicStructure["groups"][number];
 type StructurePosition = StructureGroup["positions"][number];
 
 const HMP_FULL_NAMES = new Map(VERIFIED_HMP.map((hmp) => [hmp.code, hmp.full_name]));
+const HMP_LOGOS_BY_CODE = new Map(VERIFIED_HMP.map((hmp) => [hmp.code, HMP_LOGOS[hmp.slug]]));
 
 function AdvisorRow({ position }: { position: StructurePosition }) {
   const names = position.members.map((member) => member.full_name).join(", ");
@@ -85,15 +87,29 @@ function LanyardGroup({ group, periodLabel }: { group: StructureGroup; periodLab
 
 function HmpCard({ position }: { position: StructurePosition }) {
   const fullName = HMP_FULL_NAMES.get(position.title);
+  const logo = HMP_LOGOS_BY_CODE.get(position.title);
 
   return (
     <li className="card-flat flex h-full flex-col bg-paper p-5 sm:p-6">
       <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <h3 className="font-display text-2xl leading-tight text-ink">{position.title}</h3>
-          {fullName ? (
-            <p className="mt-1 text-xs leading-relaxed text-muted">{fullName}</p>
+        <div className="flex min-w-0 items-start gap-3">
+          {logo ? (
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-line bg-white p-1.5">
+              <Image
+                src={logo}
+                alt={`Logo ${position.title}`}
+                width={48}
+                height={48}
+                className="h-full w-full object-contain"
+              />
+            </span>
           ) : null}
+          <div className="min-w-0">
+            <h3 className="font-display text-xl leading-tight text-ink xl:text-2xl">{position.title}</h3>
+            {fullName ? (
+              <p className="mt-1 text-xs leading-relaxed text-muted">{fullName}</p>
+            ) : null}
+          </div>
         </div>
         <span className="shrink-0 rounded-full border border-forest/20 bg-forest-soft px-2.5 py-1 text-[11px] font-bold text-forest">
           {position.members.length} pengurus

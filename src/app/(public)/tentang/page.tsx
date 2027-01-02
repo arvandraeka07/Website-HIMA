@@ -182,7 +182,18 @@ export default function TentangPage() {
                   key={association.slug}
                   className="flex h-full flex-col rounded-2xl border border-cream/15 bg-white/[0.04] p-6"
                 >
-                  <h3 className="font-display text-2xl leading-tight text-cream">{association.name}</h3>
+                  <div className="flex h-20 w-20 items-center justify-center rounded-xl bg-paper p-2.5">
+                    <Image
+                      src={association.logo}
+                      alt={`Logo ${association.name}`}
+                      width={128}
+                      height={128}
+                      className="h-full w-full object-contain"
+                    />
+                  </div>
+                  <h3 className="mt-5 font-display text-2xl leading-tight text-cream">
+                    {association.name}
+                  </h3>
                   <p className="mt-2 text-sm leading-relaxed text-cream/80">{association.full_name}</p>
                   <p className="mt-auto pt-6 text-xs font-semibold text-sun">{association.program}</p>
                 </div>
