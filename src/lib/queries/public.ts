@@ -107,17 +107,6 @@ export interface PublicAlbumDetail {
   items: PublicGalleryItem[];
 }
 
-export interface PublicDocument {
-  id: string;
-  title: string;
-  description: string | null;
-  category: string | null;
-  file_path: string;
-  file_size: number | null;
-  mime_type: string | null;
-  created_at: string;
-}
-
 export interface PublicAssociation {
   id: string;
   name: string;
@@ -130,20 +119,6 @@ export interface PublicAssociation {
 // ---------------------------------------------------------------------------
 // Fallback data (hanya dipakai bila Supabase belum dikonfigurasi / error)
 // ---------------------------------------------------------------------------
-const FALLBACK_DOCUMENTS: PublicDocument[] = [
-  {
-    id: "fallback-ad-art-2027",
-    title: "Anggaran Dasar dan Anggaran Rumah Tangga HIMA 2027",
-    description:
-      "Dokumen resmi Anggaran Dasar dan Anggaran Rumah Tangga HIMA ITB AAS Indonesia Tahun 2027, disahkan pada RAMA I.",
-    category: "Dokumen Organisasi",
-    file_path: "public:/documents/ad-art-hima-2027.pdf",
-    file_size: 767610,
-    mime_type: "application/pdf",
-    created_at: "2026-12-31T00:00:00.000Z",
-  },
-];
-
 const FALLBACK_PROGRAMS: PublicProgram[] = VERIFIED_PROGRAMS.map((program, index) => ({
   id: `fallback-program-${index + 1}`,
   title: program.title,
@@ -677,29 +652,6 @@ export async function getAlbumBySlug(slug: string): Promise<PublicAlbumDetail | 
     };
   } catch {
     return null;
-  }
-}
-
-// ---------------------------------------------------------------------------
-// Dokumen
-// ---------------------------------------------------------------------------
-export async function getPublicDocuments(): Promise<PublicDocument[]> {
-  const supabase = createPublicClient();
-  if (!supabase) return FALLBACK_DOCUMENTS;
-
-  try {
-    const { data, error } = await supabase
-      .from("documents")
-      .select("id, title, description, category, file_path, file_size, mime_type, created_at")
-      .eq("publish_status", "published")
-      .eq("visibility", "public")
-      .is("deleted_at", null)
-      .order("created_at", { ascending: false });
-
-    if (error) return FALLBACK_DOCUMENTS;
-    return (data ?? []) as PublicDocument[];
-  } catch {
-    return FALLBACK_DOCUMENTS;
   }
 }
 

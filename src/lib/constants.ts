@@ -31,7 +31,6 @@ export const NAV_LINKS = [
   { href: "/berita", label: "Berita" },
   { href: "/kegiatan", label: "Kegiatan" },
   { href: "/galeri", label: "Galeri" },
-  { href: "/dokumen", label: "Dokumen" },
   { href: "/kontak", label: "Kontak" },
 ] as const;
 
@@ -51,7 +50,6 @@ export const HEADER_NAV: ReadonlyArray<HeaderNavItem> = [
     children: [
       { href: "/tentang", label: "Tentang HIMA" },
       { href: "/struktur", label: "Struktur" },
-      { href: "/dokumen", label: "Dokumen" },
     ],
   },
   { label: "Program Kerja", href: "/program-kerja" },

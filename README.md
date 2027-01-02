@@ -5,7 +5,7 @@ Dibangun dengan Next.js 16 (App Router), TypeScript, Tailwind CSS 4, Lucide, dan
 (Postgres + Auth + Storage + RLS). Tipografi: Bricolage Grotesque (judul), Plus Jakarta Sans (isi), dan JetBrains Mono.
 Animasi memakai CSS + IntersectionObserver tanpa pustaka animasi tambahan. Target deploy: Vercel.
 
-- **Area publik**: Beranda, Tentang, Struktur, Program Kerja, Berita, Kegiatan, Galeri, Dokumen, Kontak.
+- **Area publik**: Beranda, Tentang, Struktur, Program Kerja, Berita, Kegiatan, Galeri, Kontak.
 - **Dashboard `/admin`**: Berita, Program Kerja, Kegiatan, Struktur Organisasi, Galeri, Dokumen, Kalender,
   Pengguna, Pengaturan Website, Log Aktivitas.
 - **Peran**: `super_admin`, `admin`, `editor`. Pemeriksaan peran di server + RLS; kunci service role tidak
@@ -60,8 +60,7 @@ Di Vercel, isi variabel pada **Project Settings → Environment Variables** (Pro
       pendaftaran pengguna (`handle_new_user`), dan seluruh kebijakan RLS.
    3. `supabase/migrations/0003_storage.sql` — bucket `media` (publik, 10 MB), `documents` (publik, 50 MB),
       `private-documents` (privat, 50 MB) beserta kebijakannya.
-   4. `supabase/migrations/0004_seed.sql` — seed peran, pengaturan website awal, periode `2027` aktif, dan
-      dokumen AD/ART.
+   4. `supabase/migrations/0004_seed.sql` — seed peran, pengaturan website awal, dan periode `2027` aktif.
 3. Atur **Authentication → URL Configuration**:
    - Site URL: `NEXT_PUBLIC_SITE_URL`.
    - Redirect URLs (tambahkan):
@@ -70,8 +69,8 @@ Di Vercel, isi variabel pada **Project Settings → Environment Variables** (Pro
      - `http://localhost:3000/admin/reset-password` (dan versi produksi bila diperlukan)
 4. Email undangan dan reset kata sandi memakai layanan SMTP bawaan Supabase. Untuk produksi, atur
    **Project Settings → Authentication → SMTP Settings** dengan pengirim resmi organisasi.
-5. Dokumen AD/ART statis sudah dibundel di `public/documents/ad-art-hima-2027.pdf` dan tercatat di seed dengan
-   path `public:/documents/ad-art-hima-2027.pdf`, sehingga dapat diunduh publik tanpa storage.
+5. Dokumen organisasi bersifat internal: dikelola pengurus melalui `/admin/dokumen` dan tidak ditampilkan
+   di halaman publik.
 
 ### Skema singkat
 

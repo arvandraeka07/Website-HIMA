@@ -104,7 +104,7 @@ export default async function AdminDokumenPage({
       <AdminHeader
         eyebrow="Konten"
         title="Dokumen"
-        description="Unggah pedoman, laporan, formulir, dan arsip HIMA. Dokumen publik tampil di halaman Dokumen setelah dipublikasikan."
+        description="Arsip internal HIMA: unggah pedoman, laporan, formulir, dan dokumen penting. Dokumen tidak ditampilkan di halaman publik."
       />
 
       {sp.pesan === "disimpan" ? (
@@ -278,7 +278,7 @@ export default async function AdminDokumenPage({
 
       <p className="mt-4 text-xs leading-relaxed text-muted">
         Dokumen <strong>Privat</strong> hanya dapat diakses oleh Admin dan Super Admin melalui tautan
-        bertanda tangan yang berlaku 1 jam. Editor hanya dapat mengunggah dokumen publik.
+        bertanda tangan yang berlaku 1 jam. Tidak ada dokumen yang ditampilkan di halaman publik.
       </p>
     </>
   );

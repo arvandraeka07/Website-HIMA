@@ -85,7 +85,7 @@ export default async function StrukturPage() {
         description={`Susunan kepengurusan HIMA ITB AAS Indonesia periode ${structure.period_label} — dari Pembina dan Penasihat hingga divisi pelaksana.`}
       />
 
-      <section className="bg-paper py-14 sm:py-18">
+      <section className="py-14 sm:py-18">
         <div className="container-editorial">
           {structure.groups.length === 0 ? (
             <EmptyState

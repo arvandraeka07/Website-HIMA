@@ -94,7 +94,7 @@ export default async function BeritaDetailPage({ params }: NewsPageProps) {
         </div>
       </PageHeader>
 
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="container-editorial">
           {article.cover_url ? (
             <div className="relative mb-12 aspect-[16/9] max-h-[600px] w-full overflow-hidden rounded-2xl border border-line bg-forest-soft">

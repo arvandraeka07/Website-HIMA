@@ -67,7 +67,7 @@ export default async function KegiatanPage({
         description="Jadwal acara, program, dan kegiatan Himpunan Mahasiswa ITB AAS Indonesia."
       />
 
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="container-editorial">
           {showFilter ? (
             <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">

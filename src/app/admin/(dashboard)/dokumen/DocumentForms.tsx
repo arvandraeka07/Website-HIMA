@@ -153,7 +153,7 @@ export function DocumentUploadForm({ role }: { role: RoleName }) {
 
       <div className="grid gap-5 sm:grid-cols-2">
         <Field label="Visibilitas" htmlFor="doc-visibility" errors={fieldErrors?.visibility}>
-          <select id="doc-visibility" name="visibility" defaultValue="public" className={adminInput}>
+          <select id="doc-visibility" name="visibility" defaultValue={canPrivate ? "private" : "public"} className={adminInput}>
             <option value="public">{VISIBILITY_LABELS.public}</option>
             {canPrivate ? <option value="private">{VISIBILITY_LABELS.private}</option> : null}
           </select>
@@ -270,7 +270,7 @@ export function DocumentEditForm({
               hint={
                 initial.visibility === "private"
                   ? "Dokumen privat diakses lewat tautan bertanda tangan oleh Admin."
-                  : "Dokumen publik dapat diunduh siapa saja setelah dipublikasikan."
+                  : "Dokumen publik disimpan di arsip internal dan hanya bisa dibuka lewat tautan langsung, tidak tampil di halaman publik."
               }
               errors={fieldErrors?.visibility}
             >

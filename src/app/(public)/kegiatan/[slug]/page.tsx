@@ -65,7 +65,7 @@ export default async function KegiatanDetailPage({ params }: EventPageProps) {
         </div>
       </PageHeader>
 
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="container-editorial">
           {event.cover_url ? (
             <div className="relative mb-12 aspect-[16/9] max-h-[560px] w-full overflow-hidden rounded-2xl border border-line bg-forest-soft">

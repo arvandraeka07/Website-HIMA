@@ -16,7 +16,7 @@ interface PageHeaderProps {
  */
 export function PageHeader({ eyebrow, title, description, children, className }: PageHeaderProps) {
   return (
-    <section className={cn("border-b border-line bg-forest-soft/60", className)}>
+    <section className={cn("border-b border-forest/15", className)}>
       <div className="container-editorial pb-11 pt-5 sm:pb-14 sm:pt-7">
         <nav aria-label="Remah roti" className="flex items-center gap-2 text-sm font-medium text-muted">
           <Link href="/" className="inline-flex min-h-[44px] items-center transition-colors hover:text-forest">

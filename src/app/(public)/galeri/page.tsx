@@ -26,7 +26,7 @@ export default async function GaleriPage() {
         description="Dokumentasi kegiatan, program kerja, dan momen kebersamaan Himpunan Mahasiswa ITB AAS Indonesia."
       />
 
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial">
           {albums.length > 0 ? (
             <>

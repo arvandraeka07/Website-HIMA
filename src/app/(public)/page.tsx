@@ -50,7 +50,7 @@ export default async function HomePage() {
   return (
     <>
       {/* ============================== HERO ============================== */}
-      <section className="border-b border-line bg-paper">
+      <section className="border-b border-forest/10">
         <div className="container-editorial grid gap-10 pb-12 pt-8 sm:pt-12 lg:grid-cols-12 lg:items-center lg:gap-8 lg:pb-16 lg:pt-14">
           <div className="lg:col-span-7">
             <p className="inline-flex items-center gap-2 rounded-full border border-line bg-mist px-3.5 py-1.5 text-xs font-bold text-forest">
@@ -87,7 +87,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== TENTANG ============================== */}
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-5">
             <SectionHeading
@@ -117,7 +117,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== PROGRAM KERJA ============================== */}
-      <section className="border-y border-line bg-mist py-14 sm:py-20">
+      <section className="border-y border-forest/10 bg-sun-soft/50 py-14 sm:py-20">
         <div className="container-editorial">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -163,7 +163,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== BERITA ============================== */}
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -204,7 +204,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== GALERI ============================== */}
-      <section className="border-y border-line bg-mist py-14 sm:py-20">
+      <section className="border-y border-forest/10 bg-sun-soft/50 py-14 sm:py-20">
         <div className="container-editorial">
           <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
@@ -247,7 +247,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== EKOSISTEM HMP ============================== */}
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial">
           <div className="on-dark rounded-2xl bg-forest-deep px-6 py-11 text-cream sm:px-10 sm:py-12">
             <SectionHeading
@@ -287,7 +287,7 @@ export default async function HomePage() {
       </section>
 
       {/* ============================== CTA ============================== */}
-      <section className="bg-paper pb-14 pt-0 sm:pb-18">
+      <section className="pb-14 pt-0 sm:pb-18">
         <div className="container-editorial">
           <div className="rounded-2xl border-2 border-ink bg-sun px-6 py-10 text-ink shadow-[5px_6px_0_0_var(--color-ink)] sm:px-10 sm:py-11">
             <div className="grid gap-8 lg:grid-cols-12 lg:items-center">

@@ -82,7 +82,7 @@ export default async function BeritaPage({
         description="Informasi resmi, pengumuman, dan liputan kegiatan Himpunan Mahasiswa ITB AAS Indonesia."
       />
 
-      <section className="bg-paper py-12 sm:py-16">
+      <section className="py-12 sm:py-16">
         <div className="container-editorial">
           {showFilters ? (
             <>

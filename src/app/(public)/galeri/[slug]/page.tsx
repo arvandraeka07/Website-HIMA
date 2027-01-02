@@ -52,7 +52,7 @@ export default async function AlbumDetailPage({ params }: AlbumPageProps) {
         </div>
       </PageHeader>
 
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial">
           {album.items.length > 0 ? (
             <>

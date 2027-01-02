@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function NotFound() {
   return (
-    <div className="flex min-h-screen flex-col bg-paper text-ink">
+    <div className="bg-mading flex min-h-screen flex-col text-ink">
       <header>
         <div className="container-editorial flex h-20 items-center justify-between gap-4">
           <Link href="/" prefetch={false} className="flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>

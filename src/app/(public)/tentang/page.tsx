@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SITE } from "@/lib/constants";
@@ -46,7 +46,7 @@ export default function TentangPage() {
       />
 
       {/* Identitas & pengantar */}
-      <section className="bg-paper py-14 sm:py-18">
+      <section className="py-14 sm:py-18">
         <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-6">
             <SectionHeading title="Organisasi tingkat jurusan yang bertumbuh." />
@@ -62,11 +62,6 @@ export default function TentangPage() {
                 pelantikan.
               </p>
             </div>
-            <Link href="/dokumen" className="btn-pop mt-7">
-              <BookOpen className="h-4 w-4" aria-hidden="true" />
-              Baca AD/ART HIMA 2027
-              <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-            </Link>
           </div>
 
           <div className="lg:col-span-6">
@@ -126,7 +121,7 @@ export default function TentangPage() {
       </section>
 
       {/* Makna lambang */}
-      <section className="bg-paper py-14 sm:py-18">
+      <section className="py-14 sm:py-18">
         <div className="container-editorial">
           <SectionHeading
             title="Makna di balik lambang."
@@ -173,7 +168,7 @@ export default function TentangPage() {
       </section>
 
       {/* Ekosistem HMP */}
-      <section className="bg-paper pb-16 sm:pb-20">
+      <section className="pb-16 sm:pb-20">
         <div className="container-editorial">
           <div className="on-dark rounded-2xl bg-forest-deep px-6 py-11 text-cream sm:px-10 sm:py-12">
             <SectionHeading

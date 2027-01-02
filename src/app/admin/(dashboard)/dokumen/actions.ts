@@ -37,7 +37,6 @@ function bucketFor(visibility: DocumentVisibility): string {
 }
 
 function revalidateDocuments() {
-  revalidatePath("/dokumen");
   revalidatePath("/admin/dokumen");
   revalidatePath("/admin");
   revalidatePath("/");

@@ -4,19 +4,19 @@
   /* Palet "Mading Anak HIMA" — kertas putih, hijau HIMA, kuning hangat */
   --color-ink: #1f2a22;
   --color-ink-soft: #35443a;
-  --color-paper: #ffffff;
-  --color-mist: #f4f6f2;
-  --color-line: #e3e6e1;
+  --color-paper: #fbfcf7;
+  --color-mist: #eef4e8;
+  --color-line: #dfe7d9;
   --color-line-dark: #47624f;
 
   --color-forest: #3a5a40;
   --color-forest-deep: #2b4330;
-  --color-forest-soft: #edf2eb;
+  --color-forest-soft: #dfece0;
   --color-cream: #ffffff;
   --color-cream-deep: #f4f6f2;
   --color-sun: #f2b84b;
   --color-sun-light: #f7cf74;
-  --color-sun-soft: #fcf2dc;
+  --color-sun-soft: #fbf0d4;
   --color-clay: #e2795c;
   --color-clay-soft: #fbe7df;
 
@@ -105,6 +105,17 @@
 }
 
 @layer components {
+  /* Latar mading: sapuan hijau HIMA dan kuning hangat, bukan putih polos */
+  .bg-mading {
+    background-color: #eef4e8;
+    background-image:
+      radial-gradient(75% 55% at 6% 0%, rgba(58, 90, 64, 0.22) 0%, rgba(58, 90, 64, 0.07) 46%, transparent 72%),
+      radial-gradient(70% 55% at 100% 22%, rgba(242, 184, 75, 0.34) 0%, rgba(242, 184, 75, 0.12) 48%, transparent 74%),
+      radial-gradient(80% 60% at 15% 100%, rgba(58, 90, 64, 0.16) 0%, rgba(58, 90, 64, 0.05) 50%, transparent 75%),
+      linear-gradient(175deg, #e5efe0 0%, #f1f6e9 36%, #fbf2dd 66%, #e9f2e4 100%);
+    background-attachment: fixed;
+  }
+
   .container-editorial {
     width: 100%;
     max-width: 80rem;

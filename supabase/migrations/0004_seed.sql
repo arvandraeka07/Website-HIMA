@@ -120,23 +120,8 @@ where not exists (
 );
 
 -- ---------------------------------------------------------------------------
--- Dokumen: AD/ART HIMA 2027 (file dibundel di public/documents)
+-- Dokumen: tidak ada dokumen publik yang di-seed; arsip dikelola lewat /admin/dokumen.
 -- ---------------------------------------------------------------------------
-insert into public.documents
-  (title, description, category, file_path, file_size, mime_type, visibility, publish_status)
-select
-  'Anggaran Dasar dan Anggaran Rumah Tangga HIMA 2027',
-  'Dokumen resmi Anggaran Dasar dan Anggaran Rumah Tangga HIMA ITB AAS Indonesia Tahun 2027, disahkan pada RAMA I.',
-  'Dokumen Organisasi',
-  'public:/documents/ad-art-hima-2027.pdf',
-  767610,
-  'application/pdf',
-  'public',
-  'published'
-where not exists (
-  select 1 from public.documents
-  where file_path = 'public:/documents/ad-art-hima-2027.pdf' and deleted_at is null
-);
 
 -- ---------------------------------------------------------------------------
 -- Pengaturan website

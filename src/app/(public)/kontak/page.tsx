@@ -54,7 +54,7 @@ export default async function KontakPage() {
         description="Ruang untuk menyampaikan aspirasi, pertanyaan, atau ajakan kerja sama kepada pengurus HIMA ITB AAS Indonesia."
       />
 
-      <section className="bg-paper py-14 sm:py-20">
+      <section className="py-14 sm:py-20">
         <div className="container-editorial grid gap-10 lg:grid-cols-12 lg:gap-12">
           <div className="lg:col-span-7">
             {settings.contact_email ? (
