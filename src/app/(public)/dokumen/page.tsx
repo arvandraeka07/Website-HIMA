@@ -6,12 +6,14 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { getPublicDocuments } from "@/lib/queries/public";
 import { getPublicDocumentUrl } from "@/lib/storage";
 import { formatDate, formatFileSize } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Dokumen",
   description:
     "Dokumen resmi HIMA ITB AAS Indonesia, termasuk Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART) HIMA 2027.",
-};
+  path: "/dokumen",
+});
 
 export const revalidate = 60;
 

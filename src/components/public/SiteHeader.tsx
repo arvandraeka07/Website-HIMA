@@ -98,6 +98,7 @@ export function SiteHeader() {
       <div className="container-editorial flex h-[72px] items-center justify-between gap-3">
         <Link
           href="/"
+          prefetch={false}
           className="flex shrink-0 items-center gap-2.5 rounded-xl"
           aria-label={`${SITE.name} — Beranda`}
         >

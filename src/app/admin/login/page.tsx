@@ -7,6 +7,7 @@ import { sanitizeNextPath } from "@/lib/utils";
 
 export const metadata: Metadata = {
   title: "Masuk Pengurus",
+  description: "Halaman masuk dashboard pengurus HIMA ITB AAS Indonesia.",
   robots: { index: false, follow: false },
 };
 

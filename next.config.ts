@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
+  poweredByHeader: false,
   experimental: {
     serverActions: {
       // Dokumen hingga 25 MB dikirim melalui Server Action (lihat MAX_DOCUMENT_SIZE_MB).

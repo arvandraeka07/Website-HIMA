@@ -14,7 +14,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
     <footer className="on-dark bg-forest text-cream">
       <div className="container-editorial grid gap-10 py-12 lg:grid-cols-12 lg:gap-8 lg:py-14">
         <div className="lg:col-span-5">
-          <Link href="/" className="inline-flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>
+          <Link href="/" prefetch={false} className="inline-flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>
             <span className="flex h-12 w-12 items-center justify-center rounded-xl bg-paper">
               <Image src="/images/logo-hima.png" alt="" width={44} height={44} className="h-10 w-10 object-contain" />
             </span>
@@ -55,6 +55,7 @@ export function SiteFooter({ settings }: { settings: SiteSettings }) {
               <li key={link.href}>
                 <Link
                   href={link.href}
+                  prefetch={false}
                   className="link-line inline-flex min-h-[44px] min-w-[44px] items-center text-cream/85 transition-colors hover:text-cream"
                 >
                   {link.label}

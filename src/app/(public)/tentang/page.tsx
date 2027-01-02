@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight, BookOpen } from "lucide-react";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { SITE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 import {
   ASSOCIATIONS,
   LOGO_MEANING,
@@ -13,11 +14,12 @@ import {
   ORGANIZATION_GOALS,
 } from "@/lib/verified-data";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Tentang HIMA",
   description:
     "Sejarah, identitas, fungsi, tujuan, makna lambang, dan ekosistem Himpunan Mahasiswa ITB AAS Indonesia berdasarkan AD/ART HIMA 2027.",
-};
+  path: "/tentang",
+});
 
 const IDENTITY = [
   { label: "Nama", value: "Himpunan Mahasiswa (HIMA) ITB AAS Indonesia" },

@@ -4,13 +4,15 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { LanyardCard } from "@/components/public/LanyardCards";
 import { getPublicStructure } from "@/lib/queries/public";
 import { SITE } from "@/lib/constants";
+import { pageMetadata } from "@/lib/seo";
 import type { PublicStructure } from "@/types/content";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Struktur Organisasi",
   description:
     "Struktur kepengurusan Himpunan Mahasiswa ITB AAS Indonesia periode 2027 berdasarkan AD/ART HIMA 2027.",
-};
+  path: "/struktur",
+});
 
 export const revalidate = 60;
 

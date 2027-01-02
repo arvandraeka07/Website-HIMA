@@ -11,12 +11,14 @@ import {
   getPublishedNews,
 } from "@/lib/queries/public";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Berita",
   description:
     "Berita, pengumuman, dan kabar terbaru dari Himpunan Mahasiswa ITB AAS Indonesia.",
-};
+  path: "/berita",
+});
 
 export const revalidate = 60;
 

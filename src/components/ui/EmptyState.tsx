@@ -22,14 +22,14 @@ export function EmptyState({ title, description, action, tone = "light", classNa
     >
       <BintangKampus className="h-16 w-16 shrink-0 -rotate-6" />
       <div className="min-w-0">
-        <h3
+        <h2
           className={cn(
             "font-display text-2xl leading-tight sm:text-[1.7rem]",
             dark ? "text-cream" : "text-ink",
           )}
         >
           {title}
-        </h3>
+        </h2>
         {description ? (
           <p className={cn("mt-2 max-w-xl text-[15px] leading-relaxed", dark ? "text-cream/80" : "text-muted")}>
             {description}

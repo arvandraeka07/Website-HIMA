@@ -5,12 +5,14 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { EmptyState } from "@/components/ui/EmptyState";
 import { ProgramTimeline } from "@/components/public/ProgramTimeline";
 import { getPublishedPrograms } from "@/lib/queries/public";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Program Kerja",
   description:
     "Program kerja HIMA ITB AAS Indonesia Tahun 2027: Bazar, Open Recruitment (OPREC), Pemilu, serta LDKM & Makrab.",
-};
+  path: "/program-kerja",
+});
 
 export const revalidate = 60;
 

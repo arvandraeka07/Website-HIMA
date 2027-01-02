@@ -5,6 +5,7 @@ import { PageHeader } from "@/components/ui/PageHeader";
 import { AspirationForm } from "@/components/public/AspirationForm";
 import { SITE } from "@/lib/constants";
 import { getSiteSettings } from "@/lib/queries/public";
+import { pageMetadata } from "@/lib/seo";
 
 function InstagramGlyph({ className }: { className?: string }) {
   return (
@@ -25,10 +26,11 @@ function InstagramGlyph({ className }: { className?: string }) {
   );
 }
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kontak",
   description: "Kotak aspirasi dan kanal resmi komunikasi Himpunan Mahasiswa ITB AAS Indonesia.",
-};
+  path: "/kontak",
+});
 
 export const revalidate = 60;
 

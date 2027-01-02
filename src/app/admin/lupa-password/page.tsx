@@ -5,6 +5,7 @@ import { ForgotPasswordForm } from "@/components/admin/AuthForms";
 
 export const metadata: Metadata = {
   title: "Lupa Kata Sandi",
+  description: "Atur ulang kata sandi dashboard pengurus HIMA ITB AAS Indonesia.",
   robots: { index: false, follow: false },
 };
 

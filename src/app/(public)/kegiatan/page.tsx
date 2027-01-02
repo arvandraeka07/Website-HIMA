@@ -8,12 +8,14 @@ import { EventCard } from "@/components/public/cards";
 import { SITE } from "@/lib/constants";
 import { getPublishedEvents } from "@/lib/queries/public";
 import { cn } from "@/lib/utils";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Kegiatan",
   description:
     "Agenda, acara, dan kegiatan Himpunan Mahasiswa ITB AAS Indonesia.",
-};
+  path: "/kegiatan",
+});
 
 export const revalidate = 60;
 

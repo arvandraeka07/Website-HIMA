@@ -7,6 +7,7 @@ import { getSupabaseConfig } from "@/lib/supabase/config";
 
 export const metadata: Metadata = {
   title: "Kata Sandi Baru",
+  description: "Buat kata sandi baru untuk dashboard pengurus HIMA ITB AAS Indonesia.",
   robots: { index: false, follow: false },
 };
 

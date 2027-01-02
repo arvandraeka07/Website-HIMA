@@ -1,15 +1,22 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { SITE } from "@/lib/constants";
 import { BintangKampus } from "@/components/ui/BintangKampus";
 
+export const metadata: Metadata = {
+  title: "Halaman tidak ditemukan",
+  description: "Halaman yang kamu cari tidak tersedia atau sudah dipindahkan.",
+  robots: { index: false, follow: true },
+};
+
 export default function NotFound() {
   return (
     <div className="flex min-h-screen flex-col bg-paper text-ink">
       <header>
         <div className="container-editorial flex h-20 items-center justify-between gap-4">
-          <Link href="/" className="flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>
+          <Link href="/" prefetch={false} className="flex items-center gap-3" aria-label={`${SITE.name} — Beranda`}>
             <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-line bg-paper">
               <Image src="/images/logo-hima.png" alt="" width={40} height={40} className="h-9 w-9 object-contain" />
             </span>

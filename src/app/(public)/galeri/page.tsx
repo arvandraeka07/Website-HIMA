@@ -5,11 +5,13 @@ import { EmptyState } from "@/components/ui/EmptyState";
 import { AlbumCard } from "@/components/public/cards";
 import { SITE } from "@/lib/constants";
 import { getPublicAlbums } from "@/lib/queries/public";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Galeri",
   description: "Dokumentasi kegiatan dan momen kebersamaan HIMA ITB AAS Indonesia.",
-};
+  path: "/galeri",
+});
 
 export const revalidate = 60;
 

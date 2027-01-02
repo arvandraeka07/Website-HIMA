@@ -94,7 +94,7 @@ export default async function HomePage() {
               title="Ruang tumbuh, ruang berkarya."
               description="HIMA adalah organisasi tingkat jurusan yang bekerja sama dengan BEM dan bertujuan membentuk mahasiswa dengan kepribadian serta pola pikir yang sesuai disiplin ilmu."
             />
-            <Link href="/tentang" className="btn-pop mt-7">
+            <Link href="/tentang" prefetch={false} className="btn-pop mt-7">
               Selengkapnya tentang HIMA
               <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -124,7 +124,7 @@ export default async function HomePage() {
               title="Empat agenda, satu arah."
               description="Program kerja HIMA Tahun 2027 sebagaimana tercantum dalam lampiran AD/ART HIMA 2027."
             />
-            <Link href="/program-kerja" className="btn-soft shrink-0 self-start sm:self-auto">
+            <Link href="/program-kerja" prefetch={false} className="btn-soft shrink-0 self-start sm:self-auto">
               Semua program kerja
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Link>
@@ -301,7 +301,7 @@ export default async function HomePage() {
                 </p>
               </div>
               <div className="flex flex-wrap gap-3 lg:col-span-5 lg:justify-end">
-                <Link href="/kontak" className="btn-pop">
+                <Link href="/kontak" prefetch={false} className="btn-pop">
                   Kotak aspirasi
                   <ArrowRight className="h-4 w-4" aria-hidden="true" />
                 </Link>
